@@ -1,0 +1,1 @@
+{"source": "tracelogger + traceprinter (QNX 8.0)", "seconds": 2.0, "safety_wakeups": 1997, "ready_to_running_us": {"p50": 4.7, "p99": 5.7, "max": 27.8}, "cpu_share_percent": [["island-fault", 97.8], ["proc_pool_thread", 1.2], ["island-safety", 0.9], ["resmgr chan 2", 0.1], ["tracelogger", 0.0], ["client_handler", 0.0]]}

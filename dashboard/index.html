@@ -97,7 +97,18 @@ tr.sel td{background:var(--accent-soft)}
           <div class="row"><span class="k">Restarts</span><span id="w-restarts">0</span></div>
           <div class="row"><span class="k">Requests over the boundary</span><span id="w-req">0</span></div>
           <div class="row"><span class="k">Rich side scheduling</span><span id="w-mode"></span></div>
+          <div class="row"><span class="k">Supervisor</span><span id="w-sup"></span></div>
           <div class="row"><span class="k">Safety loop</span><span>SCHED_FIFO 60, 1 ms period</span></div>
+        </div>
+        <div id="kt" hidden>
+          <h2 style="margin-top:22px">Kernel Trace During the CPU Hog</h2>
+          <div class="wd">
+            <div class="row"><span class="k">Safety loop wakeups</span><span id="k-n"></span></div>
+            <div class="row"><span class="k">Ready to running, median</span><span id="k-50"></span></div>
+            <div class="row"><span class="k">Ready to running, worst</span><span id="k-max"></span></div>
+            <div class="row"><span class="k">CPU held by the hog</span><span id="k-hog"></span></div>
+          </div>
+          <div class="note">Recorded on the target by QNX's tracelogger and printed by traceprinter.</div>
         </div>
       </section>
     </div>
@@ -163,6 +174,16 @@ tr.sel td{background:var(--accent-soft)}
     document.getElementById("w-restarts").textContent = fmt(r.restarts);
     document.getElementById("w-req").textContent = fmt(r.requests);
     document.getElementById("w-mode").textContent = MODE[sys.rich_mode] || sys.rich_mode;
+    document.getElementById("w-sup").textContent = sys.supervisor === "plms" ? "QPLMS (plms), heartbeat 200 ms" : "island-watchdog, heartbeat 500 ms";
+    var kt = sys.kernel_trace, kel = document.getElementById("kt");
+    kel.hidden = !kt;
+    if (kt) {
+      document.getElementById("k-n").textContent = fmt(kt.safety_wakeups) + " in " + kt.seconds + " s";
+      document.getElementById("k-50").textContent = kt.ready_to_running_us.p50 + " µs";
+      document.getElementById("k-max").textContent = kt.ready_to_running_us.max + " µs";
+      var h = kt.cpu_share_percent.filter(function(x){ return x[0] === "island-fault"; })[0];
+      document.getElementById("k-hog").textContent = h ? h[1] + "%" : "";
+    }
     drawChart(r.trace);
 
     var t = "<thead><tr><th>Fault</th>" + sysNames.map(function(n){ return "<th>" + n + " misses</th><th>" + n + " worst (µs)</th>"; }).join("") + "</tr></thead><tbody>";

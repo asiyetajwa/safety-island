@@ -42,7 +42,13 @@ for f in files:
     if first["system"] == "QNX":
         first["rich_mode"] = "sporadic"  # island-budget always applies SCHED_SPORADIC on QNX; -m only matters on Linux
     key = "QNX 8.0" if first["system"] == "QNX" else f"Linux ({first['rich_mode']})"
-    data["systems"][key] = {"runs": runs(f), "rich_mode": first["rich_mode"], "system": first["system"]}
+    data["systems"][key] = {"runs": runs(f), "rich_mode": first["rich_mode"], "system": first["system"],
+                            "supervisor": first.get("supervisor", "island-watchdog")}
+    kev = f"{f}.hog.txt"
+    if os.path.exists(kev):  # the kernel trace tracelogger recorded during the CPU hog, read by kev_sched.py
+        import subprocess
+        out = subprocess.run([sys.executable, os.path.join(HERE, "kev_sched.py"), kev], capture_output=True, text=True, check=True).stdout
+        data["systems"][key]["kernel_trace"] = json.loads(out)
 
 os.makedirs(os.path.join(HERE, "..", "dashboard"), exist_ok=True)
 with open(os.path.join(HERE, "..", "dashboard", "data.js"), "w") as fh:

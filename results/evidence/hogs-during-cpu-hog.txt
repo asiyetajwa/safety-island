@@ -1,0 +1,25 @@
+      PID           NAME  MSEC PIDS  SYS       MEMORY
+   774146  /system/bin/s     1   0%   0%   1848k   0%
+    16387       slogger2     1   0%   0%    696k   0%
+    28676     pci-server     1   0%   0%   1920k   0%
+    49157   devc-ser8250     1   0%   0%    684k   0%
+    61446        fsevmgr     1   0%   0%    800k   0%
+    57351            ksh     1   0%   0%    680k   0%
+    65544      devb-eide     1   0%   0%   4100k   0%
+   131081         random     1   0%   0%   2212k   0%
+   143370           pipe     1   0%   0%    988k   0%
+   155659       devc-pty     1   0%   0%    684k   0%
+   159756         dumper     1   0%   0%    444k   0%
+   253966          qconn     1   0%   0%   1008k   0%
+   249871  /system/bin/s     1   0%   0%   1520k   0%
+   258064         mqueue     1   0%   0%    204k   0%
+   225297  dhcpcd: [mana     1   0%   0%    908k   0%
+   774162             sh     1   0%   0%    680k   0%
+   282643     io-usb-otg     1   0%   0%   1736k   0%
+   753684  /system/bin/s     1   0%   0%   1588k   0%
+   778261             sh     1   0%   0%    680k   0%
+  1015831           plms     1   0%   0%   1424k   0%
+  1019929           hogs     1   0%   0%    668k   0%
+  1015834  /tmp/opt/bin/     1   0%   0%    652k   0%
+  1028123          sleep     1   0%   0%    684k   0%
+  1024029             sh     1   0%   0%    680k   0%

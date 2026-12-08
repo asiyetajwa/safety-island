@@ -1,0 +1,8 @@
+Dec 08 20:33:19.451                   plms.1576983              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 1589273 
+Dec 08 20:33:19.451                   plms.1576983              plms.hi      0  plms: Death action on task rich/main: pid 1589273
+Dec 08 20:33:19.451                   plms.1576983              plms.hi      0  plms: Stopping component rich
+Dec 08 20:33:19.502                   plms.1576983              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 08 20:33:19.603                   plms.1576983              plms.hi      0  plms: Starting component rich
+Dec 08 20:33:19.604                   plms.1576983              plms.hi      0  plms: Component rich started
+Dec 08 20:33:20.311                   plms.1576983              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 1597465 
+Dec 08 20:33:20.311                   plms.1576983              plms.hi      0  plms: Death action on task rich/main: pid 1597465
