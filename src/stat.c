@@ -44,11 +44,13 @@ int main(int argc, char **argv) {
         int alive = kill((pid_t)cur.pid, 0) == 0;
         printf("{\"up\":%s,\"pid\":%u,\"t_ms\":%llu,\"ticks\":%llu,\"misses\":%llu,\"overruns\":%llu,"
                "\"worst_wake_us\":%.1f,\"worst_done_us\":%.1f,\"mean_wake_us\":%.2f,\"window_done_us\":%.1f,"
-               "\"window_ticks\":%llu,\"window_misses\":%llu,\"rate_ml_h\":%.1f,\"dose_ml\":%.4f,\"requests\":%llu,\"hist_10us\":[",
+               "\"window_ticks\":%llu,\"expected_ticks\":%llu,\"window_misses\":%llu,\"rate_ml_h\":%.1f,\"dose_ml\":%.4f,\"requests\":%llu,\"hist_10us\":[",
                alive ? "true" : "false", cur.pid, (unsigned long long)((island_now_ns() - cur.started_ns) / 1000000ull),
                (unsigned long long)cur.ticks, (unsigned long long)cur.misses, (unsigned long long)cur.overruns,
                cur.worst_wake_ns / 1e3, cur.worst_done_ns / 1e3, cur.ticks ? cur.sum_wake_ns / 1e3 / (double)cur.ticks : 0.0,
-               wmax / 1e3, (unsigned long long)(cur.ticks - prev.ticks), (unsigned long long)(cur.misses - prev.misses),
+               wmax / 1e3, (unsigned long long)(cur.ticks - prev.ticks),
+               (unsigned long long)((island_now_ns() - cur.started_ns) / ISLAND_PERIOD_NS > 10 ? (island_now_ns() - cur.started_ns) / ISLAND_PERIOD_NS - 10 : 0),
+               (unsigned long long)(cur.misses - prev.misses),
                cur.rate_ml_h, cur.dose_ml, (unsigned long long)cur.requests);
         int last = ISLAND_HIST_BUCKETS - 1;
         while (last > 0 && !cur.hist[last]) last--;
