@@ -41,15 +41,15 @@ for SC in idle hog hog_normal flood hang crash_loop; do
   echo "scenario $SC start"
   start_safety
   case $SC in
-    idle)       $B/island-watchdog -t 500 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$! ;;
-    hog)        $B/island-watchdog -t 500 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$!
+    idle)       $B/island-watchdog -t 500 -p 55 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$! ;;
+    hog)        $B/island-watchdog -t 500 -p 55 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$!
                 $BUDGET $B/island-fault hog -t $NCPU -s $((SECS + 5)) & FAULT=$! ;;
-    hog_normal) $B/island-watchdog -t 500 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$!
+    hog_normal) $B/island-watchdog -t 500 -p 55 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$!
                 $B/island-fault hog -t $((NCPU * 2)) -s $((SECS + 5)) & FAULT=$! ;;
-    flood)      $B/island-watchdog -t 500 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$!
+    flood)      $B/island-watchdog -t 500 -p 55 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$!
                 $BUDGET $B/island-fault flood -m 256 -s $((SECS + 5)) & FAULT=$! ;;
-    hang)       $B/island-watchdog -t 500 -- $BUDGET $B/island-fault hang -s 3600 > "$OUT.wd" & WD=$! ;;
-    crash_loop) $B/island-watchdog -t 500 -- $BUDGET $B/island-fault crash > "$OUT.wd" & WD=$! ;;
+    hang)       $B/island-watchdog -t 500 -p 55 -- $BUDGET $B/island-fault hang -s 3600 > "$OUT.wd" & WD=$! ;;
+    crash_loop) $B/island-watchdog -t 500 -p 55 -- $BUDGET $B/island-fault crash > "$OUT.wd" & WD=$! ;;
   esac
   measure $SC
   stop_all

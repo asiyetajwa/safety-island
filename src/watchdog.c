@@ -4,12 +4,13 @@
  * backs off when it crash-loops (more than 5 restarts in 10 s: waits 1 s, doubling to at most 8 s). Every event is a
  * JSON line on stdout. The watchdog runs at a priority below the safety loop and above the rich side.
  *
- *   island-watchdog [-t timeout_ms] -- command args...
+ *   island-watchdog [-t timeout_ms] [-p fifo_priority] -- command args...
  */
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <sched.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,8 +25,15 @@ static void event(const char *what, pid_t pid, int detail) {
 }
 
 int main(int argc, char **argv) {
-    int timeout = 500, opt;
-    while ((opt = getopt(argc, argv, "t:")) != -1) if (opt == 't') timeout = atoi(optarg);
+    int timeout = 500, prio = 0, opt;
+    while ((opt = getopt(argc, argv, "t:p:")) != -1) {
+        if (opt == 't') timeout = atoi(optarg);
+        else if (opt == 'p') prio = atoi(optarg);
+    }
+    if (prio > 0) {
+        struct sched_param sp = { .sched_priority = prio };
+        if (sched_setscheduler(0, SCHED_FIFO, &sp) != 0) fprintf(stderr, "island-watchdog: SCHED_FIFO %d: %s\n", prio, strerror(errno));
+    }
     if (optind >= argc) { fprintf(stderr, "usage: island-watchdog [-t ms] -- cmd...\n"); return 2; }
     uint64_t recent[6] = { 0 }; int ri = 0, backoff = 0;
     for (;;) {
