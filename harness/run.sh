@@ -28,7 +28,10 @@ stop_all() {
   FAULT=; WD=; SAFETY=
 }
 measure() { # name description
+  # a 10 Hz trace of the loop's timing for the dashboard and the film: every line is a real sample
+  "$B/island-stat" -i 100 > "$OUT.$1.trace" 2>/dev/null & TRACE=$!
   sleep "$SECS"
+  kill $TRACE 2>/dev/null
   line=$("$B/island-stat")
   restarts=$(grep -c '"event":"start"' "$OUT.wd" 2>/dev/null || echo 0)
   echo "{\"system\":\"$SYS\",\"rich_mode\":\"$MODE\",\"scenario\":\"$1\",\"seconds\":$SECS,\"rich_restarts\":$restarts,\"stat\":$line}" >> "$OUT"
