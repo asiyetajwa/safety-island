@@ -6,9 +6,10 @@
 B=$1; OUT=$2; SECS=${3:-30}; MODE=${4:-fifo}
 NCPU=$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)
 SYS=$(uname -s)
-# The rich side's budget: priority 70 (above the loop's 60 on QNX) with 200 us of CPU per 1 ms on QNX; the same
-# numbers go to SCHED_DEADLINE on Linux, and priority 70 under SCHED_FIFO (above the loop's 60) for the fifo mode.
-BUDGET="$B/island-budget -m $MODE -h 70 -l 5 -b 200 -P 1000 --"
+# The rich side runs below the safety loop (priority 50 against the loop's 60) inside a CPU budget of 2 ms per
+# 10 ms: SCHED_SPORADIC on QNX (falls to priority 5 when the budget is spent); on Linux the same priority under
+# SCHED_FIFO, the same budget under SCHED_DEADLINE, or an ordinary SCHED_OTHER process.
+BUDGET="$B/island-budget -m $MODE -h 50 -l 5 -b 2000 -P 10000 --"
 SAFETY_PRIO=60
 : > "$OUT"
 

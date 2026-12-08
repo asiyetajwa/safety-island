@@ -178,6 +178,10 @@ static void *boundary_thread(void *arg) {
 }
 
 /* ---- QNX: the loop, woken by a timer pulse on its own channel ---------------------------------------------- */
+/* Each tick re-arms a one-shot timer for the absolute release time t0 + n * period (CLOCK_MONOTONIC), so the
+ * release grid never drifts from the clock the timing is measured against, exactly as the Linux loop does with
+ * clock_nanosleep(TIMER_ABSTIME). A tick that wakes after the next release was due has swallowed the ticks in
+ * between; they are counted from the clock, the same way on both systems. */
 static void run_loop(int prio) {
     int chid = ChannelCreate(_NTO_CHF_PRIVATE);
     if (chid == -1) die("ChannelCreate");
@@ -195,25 +199,22 @@ static void run_loop(int prio) {
     clock_getres(CLOCK_MONOTONIC, &res);
     fprintf(stderr, "island-safety: clock tick %ld ns\n", res.tv_nsec);
     uint64_t t0 = island_now_ns() + 10 * ISLAND_PERIOD_NS;
-    struct itimerspec its = {
-        .it_value = { (time_t)(t0 / 1000000000ull), (long)(t0 % 1000000000ull) },
-        .it_interval = { 0, ISLAND_PERIOD_NS },
-    };
-    if (timer_settime(tid, TIMER_ABSTIME, &its, NULL) == -1) die("timer_settime");
     uint64_t n = 0;
     for (;;) {
-        struct _pulse p;
-        if (MsgReceivePulse(chid, &p, sizeof p, NULL) == -1) { if (errno == EINTR) continue; die("MsgReceivePulse"); }
-        if (p.code != TICK_PULSE_CODE) continue;
-        uint64_t woke = island_now_ns();
-        /* timer_getoverrun counts expiries that were merged into this pulse: ticks that never ran */
-        int over = timer_getoverrun(tid);
-        uint64_t skipped = over > 0 ? (uint64_t)over : 0;
-        n += skipped;
         uint64_t scheduled = t0 + n * ISLAND_PERIOD_NS;
+        struct itimerspec its = { .it_value = { (time_t)(scheduled / 1000000000ull), (long)(scheduled % 1000000000ull) } };
+        if (timer_settime(tid, TIMER_ABSTIME, &its, NULL) == -1) die("timer_settime");
+        struct _pulse p;
+        for (;;) {
+            if (MsgReceivePulse(chid, &p, sizeof p, NULL) == -1) { if (errno == EINTR) continue; die("MsgReceivePulse"); }
+            if (p.code == TICK_PULSE_CODE) break;
+        }
+        uint64_t woke = island_now_ns();
         control_step(current_rate());
-        record(scheduled, woke, island_now_ns(), skipped);
-        n++;
+        uint64_t done = island_now_ns();
+        uint64_t skipped = woke > scheduled ? (woke - scheduled) / ISLAND_PERIOD_NS : 0;
+        record(scheduled, woke, done, skipped);
+        n += 1 + skipped;
     }
 }
 #else
