@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f17; --bg2:#111827; --glass:rgba(22,28,40,.72); --glass-b:rgba(120,150,200,.16);
+  --text:#e6ecf5; --muted:#8a97ad; --accent:#3d8bff; --accent-soft:rgba(61,139,255,.18);
+  --ok:#4ad295; --bad:#ff6b6b; --grid:rgba(140,160,200,.12); --deadline:#ff6b6b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 700px at 70% -10%,#16233d 0%,var(--bg) 60%) fixed,var(--bg);color:var(--text);font:14px/1.5 Poppins,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:72px 1fr;min-height:100vh}
+.side{display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 0;border-right:1px solid var(--glass-b);background:rgba(10,14,22,.6)}
+.ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--muted);border:1px solid transparent}
+.ico.on{color:#fff;background:var(--accent-soft);border-color:rgba(61,139,255,.45);box-shadow:0 0 18px rgba(61,139,255,.55)}
+.ico svg{width:20px;height:20px}
+main{min-width:0;padding:28px clamp(16px,3vw,36px);display:grid;gap:20px;max-width:1400px;width:100%;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{margin:0;font-weight:600;font-size:26px;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:13px}
+.panel{min-width:0;background:var(--glass);border:1px solid var(--glass-b);border-radius:20px;padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;background:rgba(10,14,22,.6);border:1px solid var(--glass-b);border-radius:14px;padding:4px}
+.seg button{font:inherit;color:var(--muted);background:none;border:0;border-radius:10px;padding:7px 14px;cursor:pointer}
+.seg button.on{color:#fff;background:var(--accent-soft);box-shadow:inset 0 0 0 1px rgba(61,139,255,.5)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.chip{background:rgba(10,14,22,.55);border:1px solid var(--glass-b);border-radius:14px;padding:12px 14px}
+.chip b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.chip span{color:var(--muted);font-size:12px}
+.faults{display:flex;flex-wrap:wrap;gap:8px}
+.fault{font:inherit;font-size:13px;color:var(--text);background:rgba(10,14,22,.55);border:1px solid var(--glass-b);border-radius:12px;padding:9px 14px;cursor:pointer}
+.fault.on{border-color:var(--accent);box-shadow:0 0 14px rgba(61,139,255,.45)}
+h2{margin:0 0 12px;font-size:15px;font-weight:500}
+canvas{width:100%;height:300px;display:block}
+.legend{display:flex;gap:16px;color:var(--muted);font-size:12px;margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.wd{display:grid;gap:12px}
+.wd .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--grid);padding-bottom:10px}
+.wd .row:last-child{border:0}
+.wd .k{color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:rgba(74,210,149,.14);color:var(--ok)}
+.pill.warn{background:rgba(255,107,107,.14);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12px}
+tr.sel td{background:var(--accent-soft)}
+.scroll{overflow-x:auto}
+.note{color:var(--muted);font-size:12px;margin-top:10px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.app{grid-template-columns:1fr}.side{flex-direction:row;justify-content:center;border-right:0;border-bottom:1px solid var(--glass-b);padding:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Sections">
+    <div class="ico on" title="Timing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+    <div class="ico" title="Watchdog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
+    <div class="ico" title="Results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 4v16"/></svg></div>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <h1>Safety Island</h1>
+        <div class="sub">1 kHz safety loop beside a faulty rich side. <span id="label"></span></div>
+      </div>
+      <div class="seg" id="systems" role="tablist" aria-label="System"></div>
+    </header>
+
+    <section class="panel">
+      <h2>Inject a Fault</h2>
+      <div class="faults" id="faults"></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Timing Margin</h2>
+        <canvas id="chart" aria-label="Worst tick completion per 100 ms window against the 1 ms deadline"></canvas>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Worst tick completion per 100 ms (µs)</span><span><i style="background:var(--deadline)"></i>1 ms deadline</span><span><i style="background:var(--bad);height:8px;width:8px;border-radius:50%"></i>Window with a miss</span></div>
+        <div class="chips">
+          <div class="chip"><b id="c-ticks">0</b><span>Ticks</span></div>
+          <div class="chip"><b id="c-miss">0</b><span>Deadline Misses</span></div>
+          <div class="chip"><b id="c-worst">0</b><span>Worst Completion (µs)</span></div>
+          <div class="chip"><b id="c-mean">0</b><span>Mean Wake Latency (µs)</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Watchdog</h2>
+        <div class="wd">
+          <div class="row"><span class="k">Rich side</span><span id="w-state" class="pill">Running</span></div>
+          <div class="row"><span class="k">Restarts</span><span id="w-restarts">0</span></div>
+          <div class="row"><span class="k">Requests over the boundary</span><span id="w-req">0</span></div>
+          <div class="row"><span class="k">Rich side scheduling</span><span id="w-mode"></span></div>
+          <div class="row"><span class="k">Safety loop</span><span>SCHED_FIFO 60, 1 ms period</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Fault Suite Results</h2>
+      <div class="scroll"><table id="results"></table></div>
+      <div class="note">Misses count ticks that finished after their 1 ms deadline or never ran. Every number is read from the harness output (harness/collect.py).</div>
+    </section>
+  </main>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.ISLAND_DATA, sysNames = Object.keys(D.systems);
+  var state = {sys: sysNames[0], sc: "hog"};
+  var MODE = {sporadic:"SCHED_SPORADIC, 2 ms per 10 ms", fifo:"SCHED_FIFO 50", deadline:"SCHED_DEADLINE, 2 ms per 10 ms", other:"SCHED_OTHER"};
+  document.getElementById("label").textContent = "Run: " + D.label + ".";
+  function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+
+  var segS = document.getElementById("systems");
+  sysNames.forEach(function(n){
+    var b = document.createElement("button"); b.textContent = n; b.setAttribute("role","tab");
+    b.onclick = function(){ state.sys = n; render(); }; segS.appendChild(b);
+  });
+  var fEl = document.getElementById("faults");
+  D.scenarios.forEach(function(s){
+    var b = document.createElement("button"); b.className = "fault"; b.textContent = s.name; b.dataset.id = s.id;
+    b.onclick = function(){ state.sc = s.id; render(); }; fEl.appendChild(b);
+  });
+
+  function drawChart(trace){
+    var c = document.getElementById("chart"), dpr = window.devicePixelRatio || 1;
+    var w = c.clientWidth, h = c.clientHeight; c.width = w*dpr; c.height = h*dpr;
+    var g = c.getContext("2d"); g.scale(dpr,dpr); g.clearRect(0,0,w,h);
+    var padL = 48, padB = 24, padT = 8, padR = 8;
+    var ymax = 2000; trace.forEach(function(p){ if (p[1] > ymax) ymax = Math.ceil(p[1]/1000)*1000; });
+    var tmax = trace.length ? trace[trace.length-1][0] : 30000;
+    function X(t){ return padL + (w-padL-padR) * t / tmax; }
+    function Y(v){ return padT + (h-padT-padB) * (1 - v / ymax); }
+    g.strokeStyle = css("--grid"); g.fillStyle = css("--muted"); g.font = "11px Poppins, sans-serif"; g.lineWidth = 1;
+    for (var v = 0; v <= ymax; v += ymax/4){ g.beginPath(); g.moveTo(padL, Y(v)); g.lineTo(w-padR, Y(v)); g.stroke(); g.fillText(fmt(v), 4, Y(v)+4); }
+    for (var s = 0; s <= tmax/1000; s += 5){ g.fillText(s + " s", X(s*1000)-8, h-6); }
+    g.strokeStyle = css("--deadline"); g.setLineDash([5,4]); g.beginPath(); g.moveTo(padL, Y(1000)); g.lineTo(w-padR, Y(1000)); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = css("--accent"); g.lineWidth = 1.6; g.beginPath();
+    trace.forEach(function(p,i){ var x = X(p[0]), y = Y(p[1]); if (i) g.lineTo(x,y); else g.moveTo(x,y); }); g.stroke();
+    g.fillStyle = css("--bad");
+    trace.forEach(function(p){ if (p[2] > 0){ g.beginPath(); g.arc(X(p[0]), Y(p[1]), 3, 0, 7); g.fill(); } });
+  }
+
+  function render(){
+    [].forEach.call(segS.children, function(b){ b.classList.toggle("on", b.textContent === state.sys); });
+    [].forEach.call(fEl.children, function(b){ b.classList.toggle("on", b.dataset.id === state.sc); });
+    var sys = D.systems[state.sys], r = sys.runs[state.sc] || {ticks:0,misses:0,worst_us:0,mean_wake_us:0,restarts:0,requests:0,trace:[]};
+    document.getElementById("c-ticks").textContent = fmt(r.ticks);
+    document.getElementById("c-miss").textContent = fmt(r.misses);
+    document.getElementById("c-worst").textContent = fmt(r.worst_us);
+    document.getElementById("c-mean").textContent = r.mean_wake_us.toFixed(1);
+    var faulty = state.sc === "hang" || state.sc === "crash_loop";
+    var st = document.getElementById("w-state");
+    st.textContent = faulty ? "Restarted by watchdog" : "Running"; st.className = faulty ? "pill warn" : "pill";
+    document.getElementById("w-restarts").textContent = fmt(r.restarts);
+    document.getElementById("w-req").textContent = fmt(r.requests);
+    document.getElementById("w-mode").textContent = MODE[sys.rich_mode] || sys.rich_mode;
+    drawChart(r.trace);
+
+    var t = "<thead><tr><th>Fault</th>" + sysNames.map(function(n){ return "<th>" + n + " misses</th><th>" + n + " worst (µs)</th>"; }).join("") + "</tr></thead><tbody>";
+    D.scenarios.forEach(function(s){
+      t += "<tr" + (s.id === state.sc ? " class=sel" : "") + "><td>" + s.name + "</td>";
+      sysNames.forEach(function(n){ var x = D.systems[n].runs[s.id]; t += x ? "<td>" + fmt(x.misses) + " of " + fmt(x.ticks) + "</td><td>" + fmt(x.worst_us) + "</td>" : "<td></td><td></td>"; });
+      t += "</tr>";
+    });
+    document.getElementById("results").innerHTML = t + "</tbody>";
+  }
+  window.addEventListener("resize", render);
+  render();
+})();
+</script>
+</body>
+</html>
