@@ -19,7 +19,11 @@ start_safety() {
 }
 stop_all() {
   for p in $FAULT $WD $SAFETY; do kill -9 "$p" 2>/dev/null; done
-  wait 2>/dev/null
+  # the watchdog's children outlive it: clear every island process before the next scenario
+  for n in island-watchdog island-budget island-rich island-fault island-safety; do
+    if command -v slay >/dev/null 2>&1; then slay -f -Q -s KILL $n 2>/dev/null; else killall -9 $n 2>/dev/null; fi
+  done
+  sleep 1
   FAULT=; WD=; SAFETY=
 }
 measure() { # name description
@@ -30,8 +34,10 @@ measure() { # name description
   echo "$1: $line" | cut -c1-200
 }
 
+echo "harness: $SYS, $NCPU cpus, $SECS s per scenario, rich mode $MODE"
 for SC in idle hog hog_normal flood hang crash_loop; do
   : > "$OUT.wd"
+  echo "scenario $SC start"
   start_safety
   case $SC in
     idle)       $B/island-watchdog -t 500 -- $BUDGET $B/island-rich > "$OUT.wd" & WD=$! ;;
