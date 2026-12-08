@@ -4,8 +4,9 @@
  * It never touches the safety loop except through the boundary.
  *
  *   QNX 8.0:  the boundary is /dev/island; each request is one MsgSend on the open file descriptor (an _IO_MSG
- *             with our manager id). The process runs under SCHED_SPORADIC (-b budget_us -P period_us -l low_prio).
- *   Linux:    the boundary is the Unix socket /run/island.sock; the process runs at SCHED_OTHER (see the baseline doc).
+ *             with our manager id).
+ *   Linux:    the boundary is the Unix socket /run/island.sock.
+ * Its CPU budget is set by island-budget, which starts it.
  *
  *   island-rich [-n requests] [-r rate]   (-n 0 runs forever; -r sends a single request and exits)
  */
@@ -55,39 +56,12 @@ static int boundary_call(int fd, uint16_t op, float rate, struct island_reply *r
 #endif
 }
 
-static void set_sporadic(int argc, char **argv) {
-#ifdef __QNXNTO__
-    long budget = 2000, period = 10000; int low = 5, high = 20, opt;
-    optind = 1;
-    while ((opt = getopt(argc, argv, "n:r:b:P:l:h:")) != -1) {
-        if (opt == 'b') budget = atol(optarg);
-        else if (opt == 'P') period = atol(optarg);
-        else if (opt == 'l') low = atoi(optarg);
-        else if (opt == 'h') high = atoi(optarg);
-    }
-    struct sched_param sp;
-    memset(&sp, 0, sizeof sp);
-    sp.sched_priority = high;
-    sp.sched_ss_low_priority = low;
-    sp.sched_ss_max_repl = 8;
-    sp.sched_ss_repl_period.tv_sec = period / 1000000;
-    sp.sched_ss_repl_period.tv_nsec = (period % 1000000) * 1000;
-    sp.sched_ss_init_budget.tv_sec = budget / 1000000;
-    sp.sched_ss_init_budget.tv_nsec = (budget % 1000000) * 1000;
-    if (sched_setscheduler(0, SCHED_SPORADIC, &sp) == -1) fprintf(stderr, "island-rich: SCHED_SPORADIC: %s\n", strerror(errno));
-    else fprintf(stderr, "island-rich: SCHED_SPORADIC prio %d (low %d), budget %ld us per %ld us\n", high, low, budget, period);
-#else
-    (void)argc; (void)argv;
-#endif
-}
-
 int main(int argc, char **argv) {
     long n = 0; float one = -1; int opt;
-    while ((opt = getopt(argc, argv, "n:r:b:P:l:h:")) != -1) {
+    while ((opt = getopt(argc, argv, "n:r:")) != -1) {
         if (opt == 'n') n = atol(optarg);
         else if (opt == 'r') one = (float)atof(optarg);
     }
-    set_sporadic(argc, argv);
     int fd = boundary_open();
     if (fd < 0) { fprintf(stderr, "island-rich: boundary: %s\n", strerror(errno)); return 1; }
     struct island_reply rep;

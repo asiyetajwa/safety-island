@@ -187,6 +187,13 @@ static void run_loop(int prio) {
     SIGEV_PULSE_INIT(&ev, coid, prio, TICK_PULSE_CODE, 0);
     timer_t tid;
     if (timer_create(CLOCK_MONOTONIC, &ev, &tid) == -1) die("timer_create");
+    /* QNX 8.0 keeps a fixed clock tick; a small timer tolerance asks for a high-resolution expiry instead of the
+     * next tick (needs the PROCMGR_AID_HIGH_RESOLUTION_TIMER ability, which root has). */
+    struct itimerspec tol = { .it_value = { 0, 1000 } };
+    if (timer_settime(tid, TIMER_TOLERANCE, &tol, NULL) == -1) fprintf(stderr, "island-safety: TIMER_TOLERANCE: %s (tick-aligned)\n", strerror(errno));
+    struct timespec res;
+    clock_getres(CLOCK_MONOTONIC, &res);
+    fprintf(stderr, "island-safety: clock tick %ld ns\n", res.tv_nsec);
     uint64_t t0 = island_now_ns() + 10 * ISLAND_PERIOD_NS;
     struct itimerspec its = {
         .it_value = { (time_t)(t0 / 1000000000ull), (long)(t0 % 1000000000ull) },
