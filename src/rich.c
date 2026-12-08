@@ -1,6 +1,7 @@
 /*
  * island-rich: the rich side. It plays the pump's user interface: it sends a dosing-rate request across the
- * boundary every 100 ms (cycling through a profile), logs the reply, and beats a heartbeat to the watchdog on fd 3.
+ * boundary every 100 ms (cycling through a profile), logs the reply, and beats a heartbeat to its supervisor:
+ * QPLMS (fsp_plms_WatchdogHeartbeat) on QNX, island-watchdog's fd 3 pipe on Linux.
  * It never touches the safety loop except through the boundary.
  *
  *   QNX 8.0:  the boundary is /dev/island; each request is one MsgSend on the open file descriptor (an _IO_MSG
@@ -19,6 +20,7 @@
 #include <string.h>
 #include <unistd.h>
 #include "island.h"
+#include "plms_hb.h"
 #ifdef __QNXNTO__
 #include <sys/neutrino.h>
 #include <sys/iomsg.h>
@@ -62,6 +64,7 @@ int main(int argc, char **argv) {
         if (opt == 'n') n = atol(optarg);
         else if (opt == 'r') one = (float)atof(optarg);
     }
+    if (one < 0) { island_started("rich"); plms_hb_init(1); }
     int fd = boundary_open();
     if (fd < 0) { fprintf(stderr, "island-rich: boundary: %s\n", strerror(errno)); return 1; }
     struct island_reply rep;
@@ -79,6 +82,7 @@ int main(int argc, char **argv) {
         uint64_t rtt = island_now_ns() - t;
         if (i % 10 == 0) { printf("{\"req\":%ld,\"rtt_us\":%.1f,\"rate_ml_h\":%.1f}\n", i, rtt / 1e3, rep.rate_ml_h); fflush(stdout); }
         if (hb >= 0 && write(hb, "b", 1) < 0) hb = -1;
+        plms_hb();
         usleep(100000);
     }
     return 0;

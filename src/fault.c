@@ -18,6 +18,11 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef __QNXNTO__
+#include <sys/neutrino.h>
+#include <sys/trace.h>
+#endif
+#include "plms_hb.h"
 
 static volatile int stop;
 static double secs = 10;
@@ -42,6 +47,11 @@ int main(int argc, char **argv) {
         else if (opt == 's') secs = atof(optarg);
     }
     double end = now() + secs;
+    island_started(mode);
+#ifdef __QNXNTO__
+    /* a user event in the kernel trace marks the fault, so tracelogger output shows exactly when it began */
+    trace_logf(_NTO_TRACE_USERFIRST, "island-fault %s start", mode);
+#endif
     if (!strcmp(mode, "hog")) {
         pthread_t t[256];
         if (threads > 256) threads = 256;
