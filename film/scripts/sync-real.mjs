@@ -15,6 +15,9 @@ put('slog2.txt', readFileSync(`${dir}/qnx.jsonl.hang.slog2`, 'utf8').split('\n')
   .map((l) => l.replace(/^(\S+ \S+ \S+)\s+\S+\s+\S+\s+\d+\s+/, '$1  ')).join('\n'));
 const trace = gunzipSync(readFileSync(`${dir}/qnx.jsonl.hog.txt.gz`)).toString('utf8').split('\n');
 const at = trace.findIndex((l) => l.includes('island-safety'));
+const safetyPid = (trace.slice(Math.max(0, at - 3), at + 1).join('\n').match(/^\s*pid:(\d+)\s*$/m) ?? [])[1];
+if (!safetyPid) throw new Error('island-safety pid not found in the trace');
+put('trace-pid.txt', safetyPid);
 put('trace.txt', trace.slice(at, at + 400).filter((l) => /THREADY|THRUNNING/.test(l)).map((l) => l.trimEnd()).join('\n'));
 put('safety.c', lines('../src/safety.c', 186, 212));
 put('budget.c', lines('../src/budget.c', 40, 52));

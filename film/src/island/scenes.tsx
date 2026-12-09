@@ -304,15 +304,16 @@ const LinuxTable: React.FC<P> = () => {
 const Trace: React.FC<P> = () => {
   const d = useData();
   const lines = useLines('real/trace.txt');
+  const pid = useLines('real/trace-pid.txt')[0];
   const q = d?.systems[QNX]?.kernel_trace?.ready_to_running_us;
   const l = d?.systems[FIFO]?.kernel_trace?.ready_to_running_us;
   const max = Math.max(q?.p99 ?? 1, l?.p99 ?? 1);
   return (
     <Stage>
-      <Kicker>QNX's kernel event trace, during the CPU hog</Kicker>
+      <Kicker>QNX's kernel event trace, during the CPU hog (safety loop in blue)</Kicker>
       <Rise at={6}><Big size={80} style={{ marginTop: 22 }}>Ready to running, 99 times in 100</Big></Rise>
       <div style={{ display: 'flex', gap: 56, marginTop: 50, alignItems: 'center' }}>
-        <Rise at={12}><Terminal title="traceprinter" lines={lines} at={14} perFrame={1.5} rows={12} width={820} size={17} mark={(x) => (x.includes('THRUNNING') ? theme.lime : undefined)} /></Rise>
+        <Rise at={12}><Terminal title="traceprinter" lines={lines} at={14} perFrame={1.5} rows={12} width={820} size={17} mark={(x) => (pid && x.includes(`pid:${pid} `) ? theme.lime : undefined)} /></Rise>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
           {[{ t: 'QNX 8.0', v: q?.p99, c: theme.lime }, { t: 'Linux, SCHED_FIFO (ftrace)', v: l?.p99, c: theme.ink3 }].map((r, i) => (
             <Rise key={r.t} at={30 + i * 14}>
