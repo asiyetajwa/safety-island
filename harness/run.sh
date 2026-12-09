@@ -70,7 +70,8 @@ measure() { # name description
     # buffer and events were set up before the suite started, so here tracing is only switched on and off.
     ( sleep 10; echo 1 > $FT/tracing_on; sleep 5; echo 0 > $FT/tracing_on ) &
   fi
-  sleep "$SECS"
+  # wait on the clock: a signal (a background job ending) can cut busybox's sleep short
+  end=$(( $(date +%s) + SECS )); while [ "$(date +%s)" -lt $end ]; do sleep 1; done
   kill $TRACE 2>/dev/null
   [ -s "$OUT.$1.kev" ] && command -v traceprinter >/dev/null 2>&1 && traceprinter -f "$OUT.$1.kev" -o "$OUT.$1.txt" 2>>"$OUT.log"
   line=$("$B/island-stat")
