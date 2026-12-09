@@ -100,7 +100,7 @@ python3 harness/collect.py "my run" results/local
 open dashboard/index.html
 ```
 
-`scripts/run-suite.sh` builds a QNX 8.0 image with `mkqnximage`, boots it, copies Safety Island and QNX's own tools in (QPLMS, `tracelogger`, `traceprinter`, `hogs`), runs the fault suite, then does the same in a Linux guest in each of its three modes.
+`scripts/run-suite.sh` builds a QNX 8.0 image with `mkqnximage`, boots it, copies Safety Island and QNX's own tools in (QPLMS, `tracelogger`, `traceprinter`, `hogs`, `on`), runs the fault suite, then does the same in a Linux guest in each of its three modes.
 
 ## Made Possible By QNX
 
