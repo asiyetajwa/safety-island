@@ -33,7 +33,7 @@ component "rich" {
     }
     task "stop" { signal = 15  term_timeout = 50 }
     task "recovery" { repair = "RESTART"  max_tries = 2147483647  wait_time = 100 }
-    task "monitor" { interval = 200  max_miss = 2  start_delay = 300 }
+    task "monitor" { interval = 200  max_miss = 2  start_delay = 2000 }
 }
 CFG
     plms -v -p 55f -m 20 -s rich "$cfg" & WD=$!
