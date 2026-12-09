@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Collects fault-suite results into dashboard/data.js and results/RESULTS.md. Every number comes from the files.
 
-  harness/collect.py RUN_LABEL QNX_JSONL LINUX_JSONL [LINUX_JSONL ...]
+  harness/collect.py RUN_LABEL RUNNER_DIR [RUNNER_DIR ...]
 
-Each JSONL is what harness/run.sh wrote; its 10 Hz traces sit next to it as <jsonl>.<scenario>.trace.
+Each RUNNER_DIR holds one runner's outputs: qnx.jsonl and linux-<mode>.jsonl as harness/run.sh wrote them, with
+their 10 Hz traces beside them as <jsonl>.<scenario>.trace. With several runners, every figure is the median across
+them, and the per-runner values are kept; the timing-margin trace shown is the median runner's.
 """
-import json, os, sys
+import json, os, statistics, subprocess, sys
 
-label, files = sys.argv[1], sys.argv[2:]
+label, dirs = sys.argv[1], sys.argv[2:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORDER = ["idle", "hog", "hog_normal", "flood", "hang", "crash_loop"]
 NAMES = {"idle": "Idle", "hog": "CPU Hog (Rich Side)", "hog_normal": "CPU Hog (Normal Priority)", "flood": "Memory Flood",
@@ -36,24 +38,54 @@ def runs(path):
         }
     return out
 
-data = {"label": label, "scenarios": [{"id": k, "name": NAMES[k]} for k in ORDER], "systems": {}}
-for f in files:
-    first = json.loads(open(f).readline())
-    if first["system"] == "QNX":
-        first["rich_mode"] = "sporadic"  # island-budget always applies SCHED_SPORADIC on QNX; -m only matters on Linux
-    key = "QNX 8.0" if first["system"] == "QNX" else f"Linux ({first['rich_mode']})"
-    data["systems"][key] = {"runs": runs(f), "rich_mode": first["rich_mode"], "system": first["system"],
-                            "supervisor": first.get("supervisor", "island-watchdog")}
-    kev = f"{f}.hog.txt"
-    if os.path.exists(kev):  # the kernel trace tracelogger recorded during the CPU hog, read by kev_sched.py
-        import subprocess
-        out = subprocess.run([sys.executable, os.path.join(HERE, "kev_sched.py"), kev], capture_output=True, text=True, check=True).stdout
-        data["systems"][key]["kernel_trace"] = json.loads(out)
-    ftr = f"{f}.hog.ftrace"
-    if os.path.exists(ftr):  # Linux's counterpart: the ftrace of sched_wakeup and sched_switch, read by ftrace_sched.py
-        import subprocess
-        out = subprocess.run([sys.executable, os.path.join(HERE, "ftrace_sched.py"), ftr], capture_output=True, text=True, check=True).stdout
-        data["systems"][key]["kernel_trace"] = json.loads(out)
+def kernel_trace(f):
+    """The ready-to-running figure from the system's own kernel trace taken during the CPU hog."""
+    for ext, tool in ((".hog.txt", "kev_sched.py"), (".hog.ftrace", "ftrace_sched.py")):
+        if os.path.exists(f + ext):
+            out = subprocess.run([sys.executable, os.path.join(HERE, tool), f + ext], capture_output=True, text=True, check=True).stdout
+            return json.loads(out)
+    return None
+
+per = {}  # system key -> list of (runner, info)
+for d in dirs:
+    for name in sorted(os.listdir(d)):
+        if not name.endswith(".jsonl"):
+            continue
+        f = os.path.join(d, name)
+        first = json.loads(open(f).readline())
+        if first["system"] == "QNX":
+            first["rich_mode"] = "sporadic"  # island-budget always applies SCHED_SPORADIC on QNX; -m only matters on Linux
+        key = "QNX 8.0" if first["system"] == "QNX" else f"Linux ({first['rich_mode']})"
+        per.setdefault(key, []).append((os.path.basename(os.path.normpath(d)), {
+            "runs": runs(f), "rich_mode": first["rich_mode"], "system": first["system"],
+            "supervisor": first.get("supervisor", "island-watchdog"), "kernel_trace": kernel_trace(f)}))
+
+def median_run(items, sc):
+    """The scenario's figures as medians across runners; the trace of the runner with the median miss count."""
+    rs = [(r, i["runs"][sc]) for r, i in items if sc in i["runs"]]
+    if not rs:
+        return None
+    out = {k: statistics.median(x[k] for _, x in rs) for k in ("ticks", "misses", "worst_us", "mean_wake_us", "restarts", "requests")}
+    mid = sorted(rs, key=lambda x: x[1]["misses"])[(len(rs) - 1) // 2]
+    out["trace"] = mid[1]["trace"]
+    out["each"] = [{"runner": r, "misses": x["misses"], "ticks": x["ticks"], "worst_us": x["worst_us"]} for r, x in rs]
+    return out
+
+data = {"label": label, "runners": len(dirs), "scenarios": [{"id": k, "name": NAMES[k]} for k in ORDER], "systems": {}}
+for key in sorted(per, key=lambda k: (not k.startswith("QNX"), ["fifo", "deadline", "other"].index(k[7:-1]) if k.startswith("Linux") else 0)):
+    items = per[key]
+    info = items[0][1]
+    sysd = {"rich_mode": info["rich_mode"], "system": info["system"], "supervisor": info["supervisor"],
+            "runs": {sc: r for sc in ORDER if (r := median_run(items, sc))}}
+    kts = [(r, i["kernel_trace"]) for r, i in items if i["kernel_trace"] and i["kernel_trace"]["safety_wakeups"]]
+    if kts:
+        q = {k: statistics.median(t["ready_to_running_us"][k] for _, t in kts) for k in ("p50", "p99", "max")}
+        mid = sorted(kts, key=lambda x: x[1]["ready_to_running_us"]["p99"])[(len(kts) - 1) // 2][1]
+        sysd["kernel_trace"] = {"source": mid["source"], "seconds": sum(t["seconds"] for _, t in kts),
+                                "safety_wakeups": sum(t["safety_wakeups"] for _, t in kts), "ready_to_running_us": q,
+                                "cpu_share_percent": mid["cpu_share_percent"],
+                                "each": [{"runner": r, **t["ready_to_running_us"]} for r, t in kts]}
+    data["systems"][key] = sysd
 
 os.makedirs(os.path.join(HERE, "..", "dashboard"), exist_ok=True)
 with open(os.path.join(HERE, "..", "dashboard", "data.js"), "w") as fh:
