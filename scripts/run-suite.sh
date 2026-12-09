@@ -15,8 +15,8 @@ W=$(mktemp -d); mkdir -p "$OUT"
 
 make qnx
 mkdir -p $W/extra/harness $W/extra/bin $W/extra/lib && cp harness/run.sh $W/extra/harness/
-# QNX's own supervision and diagnostics go onto the target: QPLMS, tracelogger, traceprinter, hogs
-for t in usr/sbin/plms usr/sbin/plmsctrl usr/sbin/tracelogger usr/bin/traceprinter usr/bin/hogs; do cp $QNX_TARGET/x86_64/$t $W/extra/bin/; done
+# QNX's own supervision and diagnostics go onto the target: QPLMS, tracelogger, traceprinter, hogs, on (runs the harness at priority 20)
+for t in usr/sbin/plms usr/sbin/plmsctrl usr/sbin/tracelogger usr/bin/traceprinter usr/bin/hogs bin/on; do cp $QNX_TARGET/x86_64/$t $W/extra/bin/; done
 for b in $W/extra/bin/*; do ntox86_64-readelf -d $b | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p'; done | sort -u | while read -r l; do
   case $l in libc.so*) continue ;; esac
   f=$(find $QNX_TARGET/x86_64/lib $QNX_TARGET/x86_64/usr/lib -name "$l" ! -name '*.sym' | head -1); [ -n "$f" ] && cp -L "$f" $W/extra/lib/
