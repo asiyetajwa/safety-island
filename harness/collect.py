@@ -81,7 +81,7 @@ for key in sorted(per, key=lambda k: (not k.startswith("QNX"), ["fifo", "deadlin
     if kts:
         q = {k: statistics.median(t["ready_to_running_us"][k] for _, t in kts) for k in ("p50", "p99", "max")}
         mid = sorted(kts, key=lambda x: x[1]["ready_to_running_us"]["p99"])[(len(kts) - 1) // 2][1]
-        sysd["kernel_trace"] = {"source": mid["source"], "seconds": sum(t["seconds"] for _, t in kts),
+        sysd["kernel_trace"] = {"source": mid["source"], "seconds": round(sum(t["seconds"] for _, t in kts), 1), "runners": len(kts),
                                 "safety_wakeups": sum(t["safety_wakeups"] for _, t in kts), "ready_to_running_us": q,
                                 "cpu_share_percent": mid["cpu_share_percent"],
                                 "each": [{"runner": r, **t["ready_to_running_us"]} for r, t in kts]}
@@ -97,7 +97,7 @@ for k in ORDER:
     cells = []
     for sysd in data["systems"].values():
         r = sysd["runs"].get(k)
-        cells += [f"{r['misses']} of {r['ticks']}", f"{r['worst_us']:.0f}"] if r else ["", ""]
+        cells += [f"{r['misses']:,.0f} of {r['ticks']:,.0f}", f"{r['worst_us']:,.0f}"] if r else ["", ""]
     rows.append(f"| {NAMES[k]} | " + " | ".join(cells) + " |")
 os.makedirs(os.path.join(HERE, "..", "results"), exist_ok=True)
 with open(os.path.join(HERE, "..", "results", "RESULTS.md"), "w") as fh:
@@ -115,5 +115,5 @@ with open(os.path.join(HERE, "..", "results", "RESULTS.md"), "w") as fh:
         for k, t in kt:
             r = t["ready_to_running_us"]
             held = ", ".join(f"{n} {p}%" for n, p in t["cpu_share_percent"][:3])
-            fh.write(f"| {k} | {t['source']}, {t['seconds']} s | {t['safety_wakeups']} | {r['p50']} | {r['p99']} | {r['max']} | {held} |\n")
+            fh.write(f"| {k} | {t['source']}, {t['seconds']} s over {t.get('runners', 1)} runner{'s' if t.get('runners', 1) > 1 else ''} | {t['safety_wakeups']:,} | {r['p50']} | {r['p99']} | {r['max']} | {held} |\n")
 print("\n".join(rows))
