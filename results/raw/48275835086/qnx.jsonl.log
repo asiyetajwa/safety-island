@@ -1,0 +1,12 @@
+island-safety: pid 847894, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: clock tick 1000000 ns
+island-safety: pid 1028118, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: clock tick 1000000 ns
+island-safety: pid 1241110, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: clock tick 1000000 ns
+island-safety: pid 1413142, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: clock tick 1000000 ns
+island-safety: pid 1589270, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: clock tick 1000000 ns
+island-safety: pid 2031638, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: clock tick 1000000 ns
