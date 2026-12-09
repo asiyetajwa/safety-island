@@ -77,7 +77,7 @@ measure() { # name description
   line=$("$B/island-stat")
   # read by harness/ftrace_sched.py into the same ready-to-running figure kev_sched.py takes from QNX's trace
   [ -n "$FT" ] && [ "$1" = hog ] && cat $FT/trace > "$OUT.hog.ftrace"
-  restarts=$(grep -c '"event":"start"' "$OUT.wd" 2>/dev/null || echo 0)
+  restarts=$(grep -c '"event":"start"' "$OUT.wd" 2>/dev/null); restarts=${restarts:-0}  # grep -c prints 0 itself when nothing matches
   if [ $SUP = plms ]; then
     plmsctrl listall > "$OUT.$1.plmsctrl" 2>&1
     slog2info -b plms > "$OUT.$1.slog2" 2>&1

@@ -17,7 +17,10 @@ NAMES = {"idle": "Idle", "hog": "CPU Hog (Rich Side)", "hog_normal": "CPU Hog (N
 
 def runs(path):
     out = {}
-    for line in open(path):
+    # Runs before harness/run.sh's restart-count fix (Dec 9) could split a line after "rich_restarts":0 when the
+    # rich side never started; such a line is rejoined with the next ("0\n0" was the single count 0).
+    text = open(path).read().replace('"rich_restarts":0\n0,', '"rich_restarts":0,')
+    for line in text.splitlines():
         d = json.loads(line)
         s = d["stat"]
         lost = max(0, s["expected_ticks"] - s["ticks"] - s["overruns"])
