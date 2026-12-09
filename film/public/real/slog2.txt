@@ -1,0 +1,40 @@
+Dec 09 11:43:21.732  plms: Starting component rich
+Dec 09 11:43:53.941  plms: Starting component rich
+Dec 09 11:44:25.754  plms: Starting component rich
+Dec 09 11:44:27.015  plms: watchdog FAIL_HB: name = rich, pid = 2232346 
+Dec 09 11:44:27.029  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:27.130  plms: Starting component rich
+Dec 09 11:44:28.395  plms: watchdog FAIL_HB: name = rich, pid = 2240538 
+Dec 09 11:44:28.407  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:28.507  plms: Starting component rich
+Dec 09 11:44:29.735  plms: watchdog FAIL_HB: name = rich, pid = 2248730 
+Dec 09 11:44:29.744  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:29.844  plms: Starting component rich
+Dec 09 11:44:31.075  plms: watchdog FAIL_HB: name = rich, pid = 2252826 
+Dec 09 11:44:31.084  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:31.184  plms: Starting component rich
+Dec 09 11:44:32.435  plms: watchdog FAIL_HB: name = rich, pid = 2265114 
+Dec 09 11:44:32.435  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:32.536  plms: Starting component rich
+Dec 09 11:44:33.755  plms: watchdog FAIL_HB: name = rich, pid = 2269210 
+Dec 09 11:44:33.755  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:33.856  plms: Starting component rich
+Dec 09 11:44:35.095  plms: watchdog FAIL_HB: name = rich, pid = 2277402 
+Dec 09 11:44:35.098  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:35.198  plms: Starting component rich
+Dec 09 11:44:36.455  plms: watchdog FAIL_HB: name = rich, pid = 2285594 
+Dec 09 11:44:36.471  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:36.571  plms: Starting component rich
+Dec 09 11:44:37.795  plms: watchdog FAIL_HB: name = rich, pid = 2293786 
+Dec 09 11:44:37.808  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:37.908  plms: Starting component rich
+Dec 09 11:44:39.135  plms: watchdog FAIL_HB: name = rich, pid = 2301978 
+Dec 09 11:44:39.145  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:39.245  plms: Starting component rich
+Dec 09 11:44:40.495  plms: watchdog FAIL_HB: name = rich, pid = 2306074 
+Dec 09 11:44:40.499  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:40.599  plms: Starting component rich
+Dec 09 11:44:41.815  plms: watchdog FAIL_HB: name = rich, pid = 2314266 
+Dec 09 11:44:41.819  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:41.919  plms: Starting component rich
+Dec 09 11:44:43.135  plms: watchdog FAIL_HB: name = rich, pid = 2322458 
