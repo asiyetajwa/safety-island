@@ -6,10 +6,21 @@
 B=$1; OUT=$2; SECS=${3:-30}; MODE=${4:-fifo}
 NCPU=$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/null || echo 2)  # busybox (the Linux guest) has nproc, not getconf
 SYS=$(uname -s)
+# On QNX the harness itself (this shell, its scenario clock, island-stat and the tracers) runs at priority 20: above
+# the rich side's ordinary priority (10), below the supervisor (55) and the safety loop (60). At the default 10 it
+# shared the CPU with the hog's threads, so its clock and the kernel trace started late. Faults that must run as
+# ordinary processes are started at priority 10 explicitly. On Linux the harness stays an ordinary process.
+if [ "$SYS" = QNX ]; then
+  ON=$(command -v on 2>/dev/null || echo "$B/on")
+  if [ -z "$ISLAND_HARNESS_PRIO" ]; then ISLAND_HARNESS_PRIO=20; export ISLAND_HARNESS_PRIO; exec "$ON" -p 20 sh "$0" "$@"; fi
+  NORMAL="$ON -p 10"
+else
+  NORMAL=
+fi
 # QNX tools copied in beside the binaries may need libraries the image lacks: the system's own path first
 [ -d "$B/../lib" ] && [ "$SYS" = QNX ] && export LD_LIBRARY_PATH="$(getconf _CS_LIBPATH 2>/dev/null):$(cd "$B/../lib" && pwd)"
 # The rich side runs below the safety loop (priority 50 against the loop's 60) inside a CPU budget of 2 ms per
-# 10 ms: SCHED_SPORADIC on QNX (falls to priority 5 when the budget is spent); on Linux the same priority under
+# 10 ms: SCHED_SPORADIC on QNX (falls to priority 10, an ordinary process, when the budget is spent); on Linux the same priority under
 # SCHED_FIFO, the same budget under SCHED_DEADLINE, or an ordinary SCHED_OTHER process.
 BUDGET="$B/island-budget -m $MODE -h 50 -l 10 -b 2000 -P 10000 --"  # over budget, the rich side runs as an ordinary process (QNX default priority 10), never below one
 SAFETY_PRIO=60
@@ -95,7 +106,7 @@ if [ "$SYS" = Linux ]; then
     echo 1 > $T/events/sched/sched_wakeup/enable; echo 1 > $T/events/sched/sched_switch/enable; FT=$T
   fi
 fi
-echo "harness: $SYS, $NCPU cpus, $SECS s per scenario, rich mode $MODE, supervisor $SUP"
+echo "harness: $SYS, $NCPU cpus, $SECS s per scenario, rich mode $MODE, supervisor $SUP, harness priority ${ISLAND_HARNESS_PRIO:-ordinary}"
 for SC in idle hog hog_normal flood hang crash_loop; do
   : > "$OUT.wd"
   echo "scenario $SC start"
@@ -105,7 +116,7 @@ for SC in idle hog hog_normal flood hang crash_loop; do
     hog)        supervise $BUDGET $B/island-rich
                 $BUDGET $B/island-fault hog -t $NCPU -s $((SECS + 5)) & FAULT=$! ;;
     hog_normal) supervise $BUDGET $B/island-rich
-                $B/island-fault hog -t $((NCPU * 2)) -s $((SECS + 5)) & FAULT=$! ;;
+                $NORMAL $B/island-fault hog -t $((NCPU * 2)) -s $((SECS + 5)) & FAULT=$! ;;
     flood)      supervise $BUDGET $B/island-rich
                 $BUDGET $B/island-fault flood -m 256 -s $((SECS + 5)) & FAULT=$! ;;
     hang)       supervise $BUDGET $B/island-fault hang -s 3600 ;;

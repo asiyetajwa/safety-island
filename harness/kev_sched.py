@@ -13,9 +13,11 @@ lines = open(src, errors="replace").read().splitlines()
 for i, l in enumerate(lines):
     if "TRACE_CYCLES_PER_SEC::" in l: hz = int(l.split("::")[1])
     m = re.match(r"\s+pid:(\d+)$", l)
-    if m: last_pid = int(m.group(1))
+    if m: last_pid = int(m.group(1)); continue
     m = re.match(r"\s+name:(.*)$", l)
+    # a process's name follows its pid line directly; a thread's name follows its tid line and is not a process name
     if m and last_pid is not None: names[last_pid] = m.group(1).rsplit("/", 1)[-1]
+    last_pid = None
 safety = {p for p, n in names.items() if n == "island-safety"}
 ready = {}; waits = []; running = collections.Counter(); cur = {}; t0 = t1 = None
 for l in lines:
