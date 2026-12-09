@@ -119,7 +119,7 @@ tr.sel td{background:var(--accent-soft)}
     <section class="panel">
       <h2>Fault Suite Results</h2>
       <div class="scroll"><table id="results"></table></div>
-      <div class="note">Misses count ticks that finished after their 1 ms deadline or never ran. Both systems ran as guests on a shared cloud runner, whose own scheduling adds misses to both. Every number is read from the harness output (harness/collect.py).</div>
+      <div class="note">Misses count ticks whose work finished after their 1 ms deadline or never ran. Each figure is the median of three GitHub runners; on each, QNX and Linux ran one after the other as guests with one vCPU on a CPU of its own. QNX gives the rich side real-time priority inside a SCHED_SPORADIC budget; Linux's closest equivalents are SCHED_FIFO with real-time throttling and SCHED_DEADLINE, and SCHED_OTHER gives the rich side no real-time priority at all. Every number is read from the harness output (harness/collect.py).</div>
     </section>
 
     <section class="panel">
@@ -134,7 +134,7 @@ tr.sel td{background:var(--accent-soft)}
 (function(){
   var D = window.ISLAND_DATA, sysNames = Object.keys(D.systems);
   var state = {sys: sysNames[0], sc: "hog"};
-  var MODE = {sporadic:"SCHED_SPORADIC, 2 ms per 10 ms", fifo:"SCHED_FIFO 50", deadline:"SCHED_DEADLINE, 2 ms per 10 ms", other:"SCHED_OTHER"};
+  var MODE = {sporadic:"SCHED_SPORADIC, 2 ms per 10 ms", fifo:"SCHED_FIFO 50, Linux's real-time throttling", deadline:"SCHED_DEADLINE, 2 ms per 10 ms", other:"SCHED_OTHER, no real-time priority"};
   document.getElementById("label").textContent = "Run: " + D.label + ".";
   function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function fmt(n){ return Math.round(n).toLocaleString("en-US"); }

@@ -1,0 +1,395 @@
+Dec 09 11:43:21.732                    plms.864279              plms.hi*     0  plms: Starting component rich
+Dec 09 11:43:21.733                    plms.864279              plms.hi      0  plms: Component rich started
+Dec 09 11:43:53.941                   plms.1523735              plms.hi*     0  plms: Starting component rich
+Dec 09 11:43:53.943                   plms.1523735              plms.hi      0  plms: Component rich started
+Dec 09 11:44:25.754                   plms.2215959              plms.hi*     0  plms: Starting component rich
+Dec 09 11:44:26.301                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:27.015                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2232346 
+Dec 09 11:44:27.015                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2232346
+Dec 09 11:44:27.015                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:27.029                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2232346
+Dec 09 11:44:27.029                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:27.130                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:27.693                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:28.395                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2240538 
+Dec 09 11:44:28.395                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2240538
+Dec 09 11:44:28.395                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:28.407                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2240538
+Dec 09 11:44:28.407                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:28.507                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:29.020                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:29.735                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2248730 
+Dec 09 11:44:29.735                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2248730
+Dec 09 11:44:29.735                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:29.744                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2248730
+Dec 09 11:44:29.744                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:29.844                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:30.359                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:31.075                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2252826 
+Dec 09 11:44:31.075                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2252826
+Dec 09 11:44:31.075                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:31.084                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2252826
+Dec 09 11:44:31.084                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:31.184                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:31.725                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:32.435                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2265114 
+Dec 09 11:44:32.435                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2265114
+Dec 09 11:44:32.435                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:32.435                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2265114
+Dec 09 11:44:32.435                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:32.536                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:33.052                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:33.755                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2269210 
+Dec 09 11:44:33.755                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2269210
+Dec 09 11:44:33.755                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:33.755                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2269210
+Dec 09 11:44:33.755                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:33.856                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:34.383                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:35.095                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2277402 
+Dec 09 11:44:35.095                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2277402
+Dec 09 11:44:35.095                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:35.098                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2277402
+Dec 09 11:44:35.098                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:35.198                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:35.741                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:36.455                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2285594 
+Dec 09 11:44:36.455                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2285594
+Dec 09 11:44:36.455                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:36.471                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2285594
+Dec 09 11:44:36.471                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:36.571                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:37.082                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:37.795                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2293786 
+Dec 09 11:44:37.795                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2293786
+Dec 09 11:44:37.795                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:37.808                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2293786
+Dec 09 11:44:37.808                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:37.908                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:38.418                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:39.135                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2301978 
+Dec 09 11:44:39.135                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2301978
+Dec 09 11:44:39.135                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:39.145                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2301978
+Dec 09 11:44:39.145                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:39.245                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:39.787                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:40.495                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2306074 
+Dec 09 11:44:40.495                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2306074
+Dec 09 11:44:40.495                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:40.499                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2306074
+Dec 09 11:44:40.499                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:40.599                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:41.111                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:41.815                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2314266 
+Dec 09 11:44:41.815                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2314266
+Dec 09 11:44:41.815                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:41.819                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2314266
+Dec 09 11:44:41.819                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:41.919                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:42.433                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:43.135                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2322458 
+Dec 09 11:44:43.135                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2322458
+Dec 09 11:44:43.135                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:43.144                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2322458
+Dec 09 11:44:43.144                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:43.244                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:43.786                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:44.495                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2330651 
+Dec 09 11:44:44.495                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2330651
+Dec 09 11:44:44.495                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:44.498                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2330651
+Dec 09 11:44:44.498                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:44.598                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:45.139                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:45.855                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2338843 
+Dec 09 11:44:45.855                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2338843
+Dec 09 11:44:45.855                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:45.862                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2338843
+Dec 09 11:44:45.862                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:45.962                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:46.506                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:47.215                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2342939 
+Dec 09 11:44:47.215                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2342939
+Dec 09 11:44:47.215                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:47.216                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2342939
+Dec 09 11:44:47.216                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:47.316                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:47.828                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:48.535                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2351131 
+Dec 09 11:44:48.535                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2351131
+Dec 09 11:44:48.535                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:48.541                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2351131
+Dec 09 11:44:48.541                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:48.641                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:49.153                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:49.855                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2359323 
+Dec 09 11:44:49.855                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2359323
+Dec 09 11:44:49.855                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:49.863                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2359323
+Dec 09 11:44:49.863                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:49.964                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:50.511                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:51.215                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2367515 
+Dec 09 11:44:51.215                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2367515
+Dec 09 11:44:51.215                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:51.220                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2367515
+Dec 09 11:44:51.220                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:51.320                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:51.830                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:52.535                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2375707 
+Dec 09 11:44:52.535                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2375707
+Dec 09 11:44:52.535                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:52.538                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2375707
+Dec 09 11:44:52.538                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:52.638                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:53.151                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:53.855                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2379803 
+Dec 09 11:44:53.855                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2379803
+Dec 09 11:44:53.855                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:53.860                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2379803
+Dec 09 11:44:53.860                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:53.960                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:54.508                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:55.215                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2387995 
+Dec 09 11:44:55.215                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2387995
+Dec 09 11:44:55.215                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:55.216                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2387995
+Dec 09 11:44:55.216                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:55.317                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:55.834                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:56.535                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2396187 
+Dec 09 11:44:56.535                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2396187
+Dec 09 11:44:56.535                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:56.546                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2396187
+Dec 09 11:44:56.546                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:56.646                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:57.159                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:57.875                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2404379 
+Dec 09 11:44:57.875                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2404379
+Dec 09 11:44:57.875                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:57.886                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2404379
+Dec 09 11:44:57.886                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:57.986                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:58.550                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:44:59.255                   plms.2215959              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 2412571 
+Dec 09 11:44:59.255                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2412571
+Dec 09 11:44:59.255                   plms.2215959              plms.hi      0  plms: Stopping component rich
+Dec 09 11:44:59.260                   plms.2215959              plms.hi      0  plms: Death action on task rich/main: pid 2412571
+Dec 09 11:44:59.260                   plms.2215959              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:44:59.360                   plms.2215959              plms.hi      0  plms: Starting component rich
+Dec 09 11:44:59.871                   plms.2215959              plms.hi      0  plms: Component rich started
+Dec 09 11:45:02.588                   plms.2572311              plms.hi*     0  plms: Starting component rich
+Dec 09 11:45:02.589                   plms.2572311              plms.hi      0  plms: Component rich started
+Dec 09 11:45:34.838                   plms.3244055              plms.hi*     0  plms: Starting component rich
+Dec 09 11:45:34.838                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:35.558                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3256345 
+Dec 09 11:45:35.558                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3256345
+Dec 09 11:45:35.558                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:35.609                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:35.710                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:35.710                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:36.418                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3280921 
+Dec 09 11:45:36.418                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3280921
+Dec 09 11:45:36.418                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:36.469                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:36.570                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:36.570                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:37.278                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3305497 
+Dec 09 11:45:37.278                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3305497
+Dec 09 11:45:37.278                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:37.329                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:37.430                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:37.430                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:38.138                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3330073 
+Dec 09 11:45:38.138                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3330073
+Dec 09 11:45:38.138                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:38.189                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:38.290                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:38.290                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:38.998                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3354649 
+Dec 09 11:45:38.998                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3354649
+Dec 09 11:45:38.998                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:39.049                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:39.150                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:39.150                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:39.858                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3379225 
+Dec 09 11:45:39.858                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3379225
+Dec 09 11:45:39.858                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:39.909                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:40.010                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:40.010                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:40.718                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3403801 
+Dec 09 11:45:40.718                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3403801
+Dec 09 11:45:40.718                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:40.769                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:40.870                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:40.871                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:41.578                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3416090 
+Dec 09 11:45:41.578                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3416090
+Dec 09 11:45:41.578                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:41.629                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:41.730                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:41.730                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:42.438                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3436570 
+Dec 09 11:45:42.438                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3436570
+Dec 09 11:45:42.438                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:42.489                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:42.590                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:42.590                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:43.298                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3461146 
+Dec 09 11:45:43.298                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3461146
+Dec 09 11:45:43.298                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:43.349                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:43.450                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:43.450                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:44.158                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3485722 
+Dec 09 11:45:44.158                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3485722
+Dec 09 11:45:44.158                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:44.209                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:44.310                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:44.310                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:45.018                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3510298 
+Dec 09 11:45:45.018                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3510298
+Dec 09 11:45:45.018                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:45.069                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:45.170                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:45.170                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:45.878                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3534874 
+Dec 09 11:45:45.878                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3534874
+Dec 09 11:45:45.878                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:45.929                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:46.030                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:46.030                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:46.738                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3559450 
+Dec 09 11:45:46.738                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3559450
+Dec 09 11:45:46.738                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:46.789                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:46.890                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:46.890                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:47.598                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3567642 
+Dec 09 11:45:47.598                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3567642
+Dec 09 11:45:47.598                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:47.649                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:47.750                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:47.750                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:48.458                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3592218 
+Dec 09 11:45:48.458                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3592218
+Dec 09 11:45:48.458                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:48.509                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:48.610                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:48.610                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:49.318                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3616794 
+Dec 09 11:45:49.318                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3616794
+Dec 09 11:45:49.318                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:49.369                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:49.470                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:49.470                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:50.178                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3641370 
+Dec 09 11:45:50.178                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3641370
+Dec 09 11:45:50.178                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:50.229                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:50.330                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:50.330                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:51.038                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3665946 
+Dec 09 11:45:51.038                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3665946
+Dec 09 11:45:51.038                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:51.089                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:51.190                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:51.190                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:51.898                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3690522 
+Dec 09 11:45:51.898                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3690522
+Dec 09 11:45:51.898                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:51.949                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:52.050                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:52.050                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:52.758                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3715098 
+Dec 09 11:45:52.758                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3715098
+Dec 09 11:45:52.758                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:52.809                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:52.910                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:52.910                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:53.618                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3723290 
+Dec 09 11:45:53.618                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3723290
+Dec 09 11:45:53.618                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:53.669                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:53.770                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:53.770                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:54.478                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3747866 
+Dec 09 11:45:54.478                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3747866
+Dec 09 11:45:54.478                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:54.529                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:54.630                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:54.630                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:55.338                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3772442 
+Dec 09 11:45:55.338                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3772442
+Dec 09 11:45:55.338                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:55.389                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:55.490                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:55.490                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:56.198                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3797018 
+Dec 09 11:45:56.198                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3797018
+Dec 09 11:45:56.198                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:56.249                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:56.350                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:56.350                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:57.058                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3821594 
+Dec 09 11:45:57.058                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3821594
+Dec 09 11:45:57.058                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:57.109                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:57.210                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:57.210                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:57.918                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3846170 
+Dec 09 11:45:57.918                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3846170
+Dec 09 11:45:57.918                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:57.969                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:58.070                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:58.070                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:58.778                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3870746 
+Dec 09 11:45:58.778                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3870746
+Dec 09 11:45:58.778                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:58.829                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:58.930                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:58.930                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:45:59.638                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3878938 
+Dec 09 11:45:59.638                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3878938
+Dec 09 11:45:59.638                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:45:59.689                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:45:59.790                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:45:59.790                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:46:00.498                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3903514 
+Dec 09 11:46:00.498                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3903514
+Dec 09 11:46:00.498                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:46:00.549                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:46:00.650                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:46:00.650                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:46:01.358                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3928090 
+Dec 09 11:46:01.358                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3928090
+Dec 09 11:46:01.358                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:46:01.409                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:46:01.510                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:46:01.510                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:46:02.218                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3952666 
+Dec 09 11:46:02.218                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3952666
+Dec 09 11:46:02.218                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:46:02.269                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:46:02.370                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:46:02.370                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:46:03.078                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 3977242 
+Dec 09 11:46:03.078                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 3977242
+Dec 09 11:46:03.078                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:46:03.129                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:46:03.230                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:46:03.230                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:46:03.938                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 4001818 
+Dec 09 11:46:03.938                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 4001818
+Dec 09 11:46:03.938                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:46:03.989                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:46:04.090                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:46:04.090                   plms.3244055              plms.hi      0  plms: Component rich started
+Dec 09 11:46:04.798                   plms.3244055              plms.hi      0  plms: watchdog FAIL_HB: name = rich, pid = 4026394 
+Dec 09 11:46:04.798                   plms.3244055              plms.hi      0  plms: Death action on task rich/main: pid 4026394
+Dec 09 11:46:04.798                   plms.3244055              plms.hi      0  plms: Stopping component rich
+Dec 09 11:46:04.849                   plms.3244055              plms.hi      0  plms: Component rich stopped, stop reason = FAIL, current state = STARTING
+Dec 09 11:46:04.950                   plms.3244055              plms.hi      0  plms: Starting component rich
+Dec 09 11:46:04.950                   plms.3244055              plms.hi      0  plms: Component rich started
