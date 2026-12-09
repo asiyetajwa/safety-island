@@ -1,2 +1,2 @@
-island-safety: pid 843798, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: pid 880662, SCHED_FIFO 60, 1 kHz, deadline 1000 us
 island-safety: clock tick 1000000 ns

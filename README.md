@@ -2,7 +2,9 @@
 
 A 1 kHz safety loop that keeps its deadline while the software beside it fails, built on QNX 8.0 with QNX's own tools. Built for the QNX Global Hackathon (Robotics & Medical).
 
-**Across six faults on three runners, the safety loop on QNX 8.0 missed no tick.** The same code on Linux, given the same job, missed ticks under five of them.
+**In 18 runs (six scenarios on three runners), the safety loop on QNX 8.0 missed no tick.** On Linux, with the rich side given real-time priority, the same code missed ticks in four of the five faults under SCHED_FIFO and in all five under SCHED_DEADLINE.
+
+![The Safety Island dashboard: the CPU hog on QNX 8.0, no missed ticks](docs/dashboard.png)
 
 ## Why We Built It
 
@@ -18,7 +20,7 @@ So we built Safety Island: an infusion-pump dosing loop at 1 kHz, a rich side th
 | `/dev/island` | The only way into the safety side. `cat /dev/island` reads the live status; the rich side sends rate requests with `MsgSend` | A resource manager (`resmgr_attach`); its server thread runs at each sender's priority |
 | `island-budget` | Starts the rich side inside a CPU budget | SCHED_SPORADIC: priority 50 for 2 ms of every 10 ms, then ordinary priority 10 until the budget is replenished |
 | `island-rich` | The pump's user interface: a rate request across the boundary every 100 ms, and a heartbeat | Beats to QPLMS with `fsp_plms_WatchdogHeartbeat` |
-| Supervisor | Restarts the rich side when it dies or stops beating (two missed 200 ms intervals) | QPLMS (`plms`, `plmsctrl`) |
+| Supervisor | Restarts the rich side when it dies or stops beating (two missed 200 ms intervals, after a 2 s start-up grace) | QPLMS (`plms`, `plmsctrl`) |
 | `island-fault` | The faults, injected on purpose | |
 | Diagnostics | CPU per process during the hog, a kernel trace of every scheduling event, the supervisor's log | `hogs`, `tracelogger` and `traceprinter`, `slog2info` |
 
@@ -41,30 +43,30 @@ Ticks that missed their 1 ms deadline, out of about 31,000 per fault:
 
 | Fault | QNX 8.0 | Linux, FIFO | Linux, DEADLINE | Linux, OTHER |
 |---|---|---|---|---|
-| Idle | **0** (worst 304 µs) | 0 (716 µs) | 0 (824 µs) | 0 (274 µs) |
-| CPU Hog (Rich Side) | **0** (150 µs) | 2 (1,052 µs) | 4 (1,666 µs) | 0 (417 µs) |
-| CPU Hog (Normal Priority) | **0** (185 µs) | 12 (11,993 µs) | 0 (928 µs) | 0 (310 µs) |
-| Memory Flood | **0** (264 µs) | 0 (993 µs) | 5,570 (2,015 µs) | 0 (434 µs) |
-| Rich Side Hang | **0** (408 µs) | 7 (1,083 µs) | 27 (1,763 µs) | 0 (647 µs) |
-| Crash Loop | **0** (286 µs) | 2 (1,016 µs) | 28 (1,813 µs) | 0 (553 µs) |
+| Idle | **0** (worst 422 µs) | 0 (310 µs) | 2 (1,533 µs) | 0 (344 µs) |
+| CPU Hog (Rich Side) | **0** (431 µs) | 2 (1,047 µs) | 4 (1,519 µs) | 0 (333 µs) |
+| CPU Hog (Normal Priority) | **0** (429 µs) | 0 (879 µs) | 2 (1,377 µs) | 0 (322 µs) |
+| Memory Flood | **0** (423 µs) | 2 (1,079 µs) | 6,967 (2,210 µs) | 0 (430 µs) |
+| Rich Side Hang | **0** (355 µs) | 4 (1,142 µs) | 32 (1,791 µs) | 0 (629 µs) |
+| Crash Loop | **0** (477 µs) | 7 (1,148 µs) | 29 (1,863 µs) | 0 (646 µs) |
 
-QNX 8.0 missed no tick on any of the three runners, in any fault: 18 runs of 30 seconds, every one at zero.
+QNX 8.0 missed no tick on any of the three runners, in any scenario: 18 runs of 30 seconds, every one at zero.
 
 The scheduler itself, from each kernel's own trace while the CPU hog ran (QNX's `tracelogger`, Linux's `ftrace`): the time from the safety loop being made ready to it running on the CPU.
 
 | | Median | p99 | Worst |
 |---|---|---|---|
-| QNX 8.0 | 3.9 µs | 5.8 µs | 21.4 µs |
-| Linux, FIFO | 5 µs | 8 µs | 124 µs |
-| Linux, DEADLINE | 9 µs | 14 µs | 34 µs |
-| Linux, OTHER | 6 µs | 12 µs | 757 µs |
+| QNX 8.0 | 3.8 µs | 6.0 µs | 91.8 µs |
+| Linux, FIFO | 6 µs | 8 µs | 327 µs |
+| Linux, DEADLINE | 9 µs | 15 µs | 47 µs |
+| Linux, OTHER | 6 µs | 11 µs | 139 µs |
 
 What we read from it:
 
-- **QNX bounds the rich side without starving it.** With SCHED_SPORADIC, the rich side gets real-time priority for 2 ms of every 10 ms. When its hog spun, the safety loop never missed, and the rich side itself kept serving its requests (290 in the 30 s). On Linux with SCHED_FIFO, the same hog starved the rich side (1 request) and still cost the safety loop ticks.
-- **Linux's own budget scheduler is the closest match, and it struggles under memory pressure.** SCHED_DEADLINE gives the rich side a 2 ms per 10 ms reservation like ours. Under the memory flood the safety loop missed 5,570 ticks.
+- **QNX bounds the rich side without starving it.** With SCHED_SPORADIC, the rich side gets real-time priority for 2 ms of every 10 ms. When its hog spun, the safety loop never missed, and the rich side itself kept serving its requests (289 in the 30 s, against 299 at idle). On Linux with SCHED_FIFO, the same hog starved the rich side (1 request) and still cost the safety loop ticks.
+- **Linux's own budget scheduler is the closest match, and it struggles under memory pressure.** SCHED_DEADLINE gives the rich side a 2 ms per 10 ms reservation like ours. Under the memory flood the safety loop missed 6,967 ticks.
 - **Linux holds when the rich side gets no real-time priority at all.** With SCHED_OTHER, the rich side never competes with the safety loop, and Linux missed none. That is a valid design, but it is the one where the user interface cannot have real-time priority.
-- **QNX's scheduler answers faster.** From ready to running, QNX's p99 was 5.8 µs and its worst case 21.4 µs, against 8 µs and 124 µs for Linux's FIFO policy.
+- **QNX's scheduler answers faster.** From ready to running, QNX's p99 was 6.0 µs and its worst case 91.8 µs, against 8 µs and 327 µs for Linux's FIFO policy. Linux's DEADLINE policy had the lowest worst case here (47 µs), and still missed ticks in every fault.
 
 ## QNX and Linux, Like for Like
 
@@ -80,8 +82,9 @@ The safety loop runs at SCHED_FIFO with memory locked on both systems (priority 
 
 - **Virtual machines, not hardware.** Both systems ran as QEMU/KVM guests on GitHub-hosted runners, themselves virtual machines on a cloud host. Absolute times include that host. The comparison is fair because both guests had the same vCPU, memory, CPU placement and KVM settings, one after the other on the same runner.
 - **How we got clean numbers.** Our first runs gave each guest two vCPUs on a two-CPU runner, and every system missed ticks even at idle. The guest was competing with the runner itself. We now pin QEMU to one CPU and move everything else on the runner to the other. We also turn on KVM's halt polling (1 ms, the same for both guests), so the cloud host never takes away an idle vCPU's CPU. Without it, an idle guest woke 1 to 4 ms late now and then, and QNX missed 8 to 19 ticks at idle. The settings are in `scripts/run-suite.sh`.
+- **The harness on QNX runs at priority 20.** The shell that times each scenario and starts the tracers runs with QNX's `on -p 20`, above the rich side's ordinary priority and below the supervisor and the safety loop, so its clock keeps time beside a hog. It sleeps almost all the time. On Linux it is an ordinary process.
 - **One vCPU.** The safety loop and the faults share one CPU, so the scheduler has to choose every millisecond. That is the hard case.
-- **Our watchdog on Linux.** Linux has no QPLMS, so the Linux runs use `island-watchdog`. It declares a hang after 500 ms without a heartbeat, where QPLMS waits for two missed 200 ms intervals, which changes how many restarts the hang and crash loop produce, not the safety loop's timing.
+- **Our watchdog on Linux.** Linux has no QPLMS, so the Linux runs use `island-watchdog`. It declares a hang after 500 ms without a heartbeat, where QPLMS waits for two missed 200 ms intervals after a 2 s start-up grace, which changes how many restarts the hang and crash loop produce, not the safety loop's timing.
 - **Neither Adaptive Partitioning nor HAM.** QNX 8.0 discontinued Adaptive Partitioning and deprecates HAM, so Safety Island uses neither. Isolation comes from SCHED_SPORADIC, priorities, message passing and QPLMS.
 
 ## Run It Yourself

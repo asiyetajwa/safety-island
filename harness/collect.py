@@ -8,6 +8,10 @@ their 10 Hz traces beside them as <jsonl>.<scenario>.trace. With several runners
 them, and the per-runner values are kept; the timing-margin trace shown is the median runner's.
 """
 import gzip, shutil, tempfile
+
+def half_up(x):
+    """Rounds .5 up, as the dashboard does, so RESULTS.md and the dashboard print the same figure."""
+    return int(x + 0.5)
 import json, os, statistics, subprocess, sys
 
 label, dirs = sys.argv[1], sys.argv[2:]
@@ -112,7 +116,7 @@ for k in ORDER:
     cells = []
     for sysd in data["systems"].values():
         r = sysd["runs"].get(k)
-        cells += [f"{r['misses']:,.0f} of {r['ticks']:,.0f}", f"{r['worst_us']:,.0f}"] if r else ["", ""]
+        cells += [f"{half_up(r['misses']):,} of {half_up(r['ticks']):,}", f"{half_up(r['worst_us']):,}"] if r else ["", ""]
     rows.append(f"| {NAMES[k]} | " + " | ".join(cells) + " |")
 os.makedirs(os.path.join(HERE, "..", "results"), exist_ok=True)
 with open(os.path.join(HERE, "..", "results", "RESULTS.md"), "w") as fh:

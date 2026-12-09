@@ -1,0 +1,9 @@
+CPU(s):                                  2
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Hypervisor vendor:                       Microsoft
+SMP=1 QEMU_PIN=1 QEMU_EXTRA=
+pid 2137's current affinity list: 0
+/sys/module/kvm/parameters/halt_poll_ns:1000000
+/sys/module/kvm/parameters/halt_poll_ns_grow:2
+/sys/module/kvm/parameters/halt_poll_ns_grow_start:1000000
+/sys/module/kvm/parameters/halt_poll_ns_shrink:0

@@ -1,0 +1,6 @@
+island-safety: pid 91, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: pid 139, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: pid 189, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: pid 239, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: pid 287, SCHED_FIFO 60, 1 kHz, deadline 1000 us
+island-safety: pid 350, SCHED_FIFO 60, 1 kHz, deadline 1000 us
