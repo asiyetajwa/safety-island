@@ -38,6 +38,8 @@ h1{margin:0;font-weight:600;font-size:26px;letter-spacing:.2px}
 .fault.on{border-color:var(--accent);box-shadow:0 0 14px rgba(61,139,255,.45)}
 h2{margin:0 0 12px;font-size:15px;font-weight:500}
 canvas{width:100%;height:300px;display:block}
+.grid>.panel:first-child{display:flex;flex-direction:column}
+.grid>.panel:first-child canvas{flex:1 1 0;min-height:300px;height:auto}
 .legend{display:flex;gap:16px;color:var(--muted);font-size:12px;margin-top:8px;flex-wrap:wrap}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .wd{display:grid;gap:12px}
@@ -195,10 +197,10 @@ tr.sel td{background:var(--accent-soft)}
     }
     drawChart(r.trace);
 
-    var t = "<thead><tr><th>Fault</th>" + sysNames.map(function(n){ return "<th>" + n + " misses</th><th>" + n + " worst (µs)</th>"; }).join("") + "</tr></thead><tbody>";
+    var t = "<thead><tr><th>Fault</th>" + sysNames.map(function(n){ return "<th>" + n + "</th>"; }).join("") + "</tr></thead><tbody>";
     D.scenarios.forEach(function(s){
       t += "<tr" + (s.id === state.sc ? " class=sel" : "") + "><td>" + s.name + "</td>";
-      sysNames.forEach(function(n){ var x = D.systems[n].runs[s.id]; t += x ? "<td>" + fmt(x.misses) + " of " + fmt(x.ticks) + "</td><td>" + fmt(x.worst_us) + "</td>" : "<td></td><td></td>"; });
+      sysNames.forEach(function(n){ var x = D.systems[n].runs[s.id]; t += x ? "<td>" + fmt(x.misses) + " of " + fmt(x.ticks) + " missed<div class=sub>worst " + fmt(x.worst_us) + " µs</div></td>" : "<td></td>"; });
       t += "</tr>";
     });
     document.getElementById("results").innerHTML = t + "</tbody>";
