@@ -63,7 +63,18 @@ measure() { # name description
     # hogs: CPU per process, once a second for 10 s. tracelogger: a 2 s kernel trace of thread and process events
     # 10 s in (kernel calls, interrupts, IPC and system classes filtered out); island-fault marks its start in it.
     command -v hogs >/dev/null 2>&1 && { hogs -s 1 -i 10 > "$OUT.hog.hogs" 2>&1 & }
-    command -v tracelogger >/dev/null 2>&1 && { (sleep 10; tracelogger -s 2 -F1 -F2 -F6 -F7 -f "$OUT.hog.kev" > "$OUT.hog.tracelogger" 2>&1) & }
+    command -v tracelogger >/dev/null 2>&1 && { (sleep 10; tracelogger -s 5 -F1 -F2 -F6 -F7 -f "$OUT.hog.kev" > "$OUT.hog.tracelogger" 2>&1) & }
+  fi
+  if [ "$SYS" = Linux ] && [ "$1" = hog ]; then
+    # Linux's own kernel tracer, the counterpart of tracelogger: a 5 s ftrace of sched_wakeup and sched_switch,
+    # 10 s in, read by harness/ftrace_sched.py into the same ready-to-running figure kev_sched.py takes from QNX
+    T=/sys/kernel/tracing; [ -d $T/events ] || mount -t tracefs nodev $T 2>/dev/null
+    if [ -w $T/tracing_on ]; then
+      ( echo 0 > $T/tracing_on; echo > $T/trace; echo 8192 > $T/buffer_size_kb; echo nop > $T/current_tracer
+        echo 1 > $T/events/sched/sched_wakeup/enable; echo 1 > $T/events/sched/sched_switch/enable
+        sleep 10; echo 1 > $T/tracing_on; sleep 5; echo 0 > $T/tracing_on
+        cat $T/trace > "$OUT.hog.ftrace"; echo 0 > $T/events/sched/enable ) &
+    fi
   fi
   sleep "$SECS"
   kill $TRACE 2>/dev/null

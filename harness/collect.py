@@ -49,6 +49,11 @@ for f in files:
         import subprocess
         out = subprocess.run([sys.executable, os.path.join(HERE, "kev_sched.py"), kev], capture_output=True, text=True, check=True).stdout
         data["systems"][key]["kernel_trace"] = json.loads(out)
+    ftr = f"{f}.hog.ftrace"
+    if os.path.exists(ftr):  # Linux's counterpart: the ftrace of sched_wakeup and sched_switch, read by ftrace_sched.py
+        import subprocess
+        out = subprocess.run([sys.executable, os.path.join(HERE, "ftrace_sched.py"), ftr], capture_output=True, text=True, check=True).stdout
+        data["systems"][key]["kernel_trace"] = json.loads(out)
 
 os.makedirs(os.path.join(HERE, "..", "dashboard"), exist_ok=True)
 with open(os.path.join(HERE, "..", "dashboard", "data.js"), "w") as fh:
