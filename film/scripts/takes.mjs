@@ -12,7 +12,8 @@ if (!apiKey) throw new Error('ELEVENLABS_API_KEY is not set');
 const film = process.argv[2] ?? 'verdict';
 const takes = Number(process.argv[3] ?? 3);
 const outDir = process.argv[4] ?? `public/voiceover/${film}`;
-// The narrator of the hackathon films: "Brian" (deep, resonant, American, male) from the ElevenLabs default library.
+// The narrator: "Brian" (deep, resonant, American, male) from the ElevenLabs default library by default. Safety Island
+// is narrated by "Eric" (smooth, American, male; cjVigY5qzO86Huf0OWal), passed as ELEVENLABS_VOICE_ID by its workflow.
 const voiceId = process.env.ELEVENLABS_VOICE_ID ?? 'nPczCjzI2devNBz1zQrb';
 const modelId = process.env.ELEVENLABS_MODEL_ID ?? 'eleven_multilingual_v2';
 const settings = { stability: 0.5, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true, speed: 1.0 };
@@ -98,7 +99,7 @@ if (process.env.MUSIC === '1') {
   const res = await fetch('https://api.elevenlabs.io/v1/music', {
     method: 'POST',
     headers: { 'xi-api-key': apiKey, 'content-type': 'application/json' },
-    body: JSON.stringify({ prompt: 'Calm, modern, minimal instrumental bed for a software product film. Soft warm synth pads, a gentle muted pulse, light glassy plucks, no drums for the first bars, slow build, no vocals, steady and unobtrusive under narration.', music_length_ms: Math.min(300000, Math.round(total * 1000)), force_instrumental: true }),
+    body: JSON.stringify({ prompt: process.env.MUSIC_PROMPT ?? 'Calm, modern, minimal instrumental bed for a software product film. Soft warm synth pads, a gentle muted pulse, light glassy plucks, no drums for the first bars, slow build, no vocals, steady and unobtrusive under narration.', music_length_ms: Math.min(300000, Math.round(total * 1000)), force_instrumental: true }),
   });
   if (!res.ok) throw new Error(`ElevenLabs music ${String(res.status)}: ${await res.text()}`);
   mkdirSync(`${outDir}/../../music`, { recursive: true });
