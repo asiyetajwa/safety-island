@@ -4,7 +4,7 @@
 # RICH_MODE picks how the rich side is budgeted on Linux (fifo | deadline | other); QNX always uses SCHED_SPORADIC.
 # Every scenario restarts the safety loop, so each line counts only its own ticks.
 B=$1; OUT=$2; SECS=${3:-30}; MODE=${4:-fifo}
-NCPU=$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)
+NCPU=$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/null || echo 2)  # busybox (the Linux guest) has nproc, not getconf
 SYS=$(uname -s)
 # QNX tools copied in beside the binaries may need libraries the image lacks: the system's own path first
 [ -d "$B/../lib" ] && [ "$SYS" = QNX ] && export LD_LIBRARY_PATH="$(getconf _CS_LIBPATH 2>/dev/null):$(cd "$B/../lib" && pwd)"
