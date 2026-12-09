@@ -65,21 +65,17 @@ measure() { # name description
     command -v hogs >/dev/null 2>&1 && { hogs -s 1 -i 10 > "$OUT.hog.hogs" 2>&1 & }
     command -v tracelogger >/dev/null 2>&1 && { (sleep 10; tracelogger -s 5 -F1 -F2 -F6 -F7 -f "$OUT.hog.kev" > "$OUT.hog.tracelogger" 2>&1) & }
   fi
-  if [ "$SYS" = Linux ] && [ "$1" = hog ]; then
-    # Linux's own kernel tracer, the counterpart of tracelogger: a 5 s ftrace of sched_wakeup and sched_switch,
-    # 10 s in, read by harness/ftrace_sched.py into the same ready-to-running figure kev_sched.py takes from QNX
-    T=/sys/kernel/tracing; [ -d $T/events ] || mount -t tracefs nodev $T 2>/dev/null
-    if [ -w $T/tracing_on ]; then
-      ( echo 0 > $T/tracing_on; echo > $T/trace; echo 8192 > $T/buffer_size_kb; echo nop > $T/current_tracer
-        echo 1 > $T/events/sched/sched_wakeup/enable; echo 1 > $T/events/sched/sched_switch/enable
-        sleep 10; echo 1 > $T/tracing_on; sleep 5; echo 0 > $T/tracing_on
-        cat $T/trace > "$OUT.hog.ftrace"; echo 0 > $T/events/sched/enable ) &
-    fi
+  if [ -n "$FT" ] && [ "$1" = hog ]; then
+    # Linux's own kernel tracer, the counterpart of tracelogger: 5 s of sched_wakeup and sched_switch, 10 s in. The
+    # buffer and events were set up before the suite started, so here tracing is only switched on and off.
+    ( sleep 10; echo 1 > $FT/tracing_on; sleep 5; echo 0 > $FT/tracing_on ) &
   fi
   sleep "$SECS"
   kill $TRACE 2>/dev/null
   [ -s "$OUT.$1.kev" ] && command -v traceprinter >/dev/null 2>&1 && traceprinter -f "$OUT.$1.kev" -o "$OUT.$1.txt" 2>>"$OUT.log"
   line=$("$B/island-stat")
+  # read by harness/ftrace_sched.py into the same ready-to-running figure kev_sched.py takes from QNX's trace
+  [ -n "$FT" ] && [ "$1" = hog ] && cat $FT/trace > "$OUT.hog.ftrace"
   restarts=$(grep -c '"event":"start"' "$OUT.wd" 2>/dev/null || echo 0)
   if [ $SUP = plms ]; then
     plmsctrl listall > "$OUT.$1.plmsctrl" 2>&1
@@ -89,6 +85,15 @@ measure() { # name description
   echo "$1: $line" | cut -c1-200
 }
 
+# Linux: ftrace set up once, before any scenario (allocating its buffer mid-run stalls the guest), tracing off
+FT=
+if [ "$SYS" = Linux ]; then
+  T=/sys/kernel/tracing; [ -d $T/events ] || mount -t tracefs nodev $T 2>/dev/null
+  if [ -w $T/tracing_on ]; then
+    echo 0 > $T/tracing_on; echo nop > $T/current_tracer; echo 8192 > $T/buffer_size_kb; echo > $T/trace
+    echo 1 > $T/events/sched/sched_wakeup/enable; echo 1 > $T/events/sched/sched_switch/enable; FT=$T
+  fi
+fi
 echo "harness: $SYS, $NCPU cpus, $SECS s per scenario, rich mode $MODE, supervisor $SUP"
 for SC in idle hog hog_normal flood hang crash_loop; do
   : > "$OUT.wd"

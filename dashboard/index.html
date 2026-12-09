@@ -105,10 +105,11 @@ tr.sel td{background:var(--accent-soft)}
           <div class="wd">
             <div class="row"><span class="k">Safety loop wakeups</span><span id="k-n"></span></div>
             <div class="row"><span class="k">Ready to running, median</span><span id="k-50"></span></div>
+            <div class="row"><span class="k">Ready to running, p99</span><span id="k-99"></span></div>
             <div class="row"><span class="k">Ready to running, worst</span><span id="k-max"></span></div>
             <div class="row"><span class="k">CPU held by the hog</span><span id="k-hog"></span></div>
           </div>
-          <div class="note">Recorded on the target by QNX's tracelogger and printed by traceprinter.</div>
+          <div class="note" id="k-src"></div>
         </div>
       </section>
     </div>
@@ -116,7 +117,13 @@ tr.sel td{background:var(--accent-soft)}
     <section class="panel">
       <h2>Fault Suite Results</h2>
       <div class="scroll"><table id="results"></table></div>
-      <div class="note">Misses count ticks that finished after their 1 ms deadline or never ran. Every number is read from the harness output (harness/collect.py).</div>
+      <div class="note">Misses count ticks that finished after their 1 ms deadline or never ran. Both systems ran as guests on a shared cloud runner, whose own scheduling adds misses to both. Every number is read from the harness output (harness/collect.py).</div>
+    </section>
+
+    <section class="panel">
+      <h2>The Scheduler Itself, From Each Kernel's Own Trace</h2>
+      <div class="scroll"><table id="kcmp"></table></div>
+      <div class="note">Time from the safety loop being made ready to running on a CPU while the CPU hog ran: QNX's tracelogger against Linux's ftrace. This is each operating system's own scheduling delay.</div>
     </section>
   </main>
 </div>
@@ -180,7 +187,9 @@ tr.sel td{background:var(--accent-soft)}
     if (kt) {
       document.getElementById("k-n").textContent = fmt(kt.safety_wakeups) + " in " + kt.seconds + " s";
       document.getElementById("k-50").textContent = kt.ready_to_running_us.p50 + " µs";
+      document.getElementById("k-99").textContent = kt.ready_to_running_us.p99 + " µs";
       document.getElementById("k-max").textContent = kt.ready_to_running_us.max + " µs";
+      document.getElementById("k-src").textContent = sys.system === "QNX" ? "Recorded on the target by QNX's tracelogger and printed by traceprinter." : "Recorded on the target by Linux's ftrace (sched_wakeup to sched_switch).";
       var h = kt.cpu_share_percent.filter(function(x){ return x[0] === "island-fault"; })[0];
       document.getElementById("k-hog").textContent = h ? h[1] + "%" : "";
     }
@@ -193,6 +202,10 @@ tr.sel td{background:var(--accent-soft)}
       t += "</tr>";
     });
     document.getElementById("results").innerHTML = t + "</tbody>";
+    var k = "<thead><tr><th>System</th><th>Wakeups</th><th>p50 (µs)</th><th>p99 (µs)</th><th>Worst (µs)</th></tr></thead><tbody>";
+    sysNames.forEach(function(n){ var x = D.systems[n].kernel_trace; if (!x) return; var q = x.ready_to_running_us;
+      k += "<tr" + (n === state.sys ? " class=sel" : "") + "><td>" + n + "</td><td>" + fmt(x.safety_wakeups) + "</td><td>" + q.p50 + "</td><td>" + q.p99 + "</td><td>" + q.max + "</td></tr>"; });
+    document.getElementById("kcmp").innerHTML = k + "</tbody>";
   }
   window.addEventListener("resize", render);
   render();
