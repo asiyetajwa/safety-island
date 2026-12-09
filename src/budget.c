@@ -28,7 +28,7 @@ struct sched_attr_ {
 #endif
 
 int main(int argc, char **argv) {
-    long budget = 200, period = 1000; int high = 70, low = 5, opt; const char *mode = "fifo";
+    long budget = 200, period = 1000; int high = 70, low = 10, opt; const char *mode = "fifo";
     while ((opt = getopt(argc, argv, "m:b:P:h:l:")) != -1) {
         if (opt == 'm') mode = optarg;
         else if (opt == 'b') budget = atol(optarg);

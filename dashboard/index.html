@@ -134,7 +134,7 @@ tr.sel td{background:var(--accent-soft)}
 (function(){
   var D = window.ISLAND_DATA, sysNames = Object.keys(D.systems);
   var state = {sys: sysNames[0], sc: "hog"};
-  var MODE = {sporadic:"SCHED_SPORADIC, 2 ms per 10 ms", fifo:"SCHED_FIFO 50, Linux's real-time throttling", deadline:"SCHED_DEADLINE, 2 ms per 10 ms", other:"SCHED_OTHER, no real-time priority"};
+  var MODE = {sporadic:"SCHED_SPORADIC, priority 50 for 2 ms per 10 ms, then 10", fifo:"SCHED_FIFO 50, Linux's real-time throttling", deadline:"SCHED_DEADLINE, 2 ms per 10 ms", other:"SCHED_OTHER, no real-time priority"};
   document.getElementById("label").textContent = "Run: " + D.label + ".";
   function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function fmt(n){ return Math.round(n).toLocaleString("en-US"); }

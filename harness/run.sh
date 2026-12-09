@@ -11,7 +11,7 @@ SYS=$(uname -s)
 # The rich side runs below the safety loop (priority 50 against the loop's 60) inside a CPU budget of 2 ms per
 # 10 ms: SCHED_SPORADIC on QNX (falls to priority 5 when the budget is spent); on Linux the same priority under
 # SCHED_FIFO, the same budget under SCHED_DEADLINE, or an ordinary SCHED_OTHER process.
-BUDGET="$B/island-budget -m $MODE -h 50 -l 5 -b 2000 -P 10000 --"
+BUDGET="$B/island-budget -m $MODE -h 50 -l 10 -b 2000 -P 10000 --"  # over budget, the rich side runs as an ordinary process (QNX default priority 10), never below one
 SAFETY_PRIO=60
 : > "$OUT"
 # Supervisor: on QNX, QNX's own Process Launch and Monitoring Service (plms) starts the rich side, watches its

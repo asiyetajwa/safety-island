@@ -7,7 +7,7 @@
  *   island-fault crash                                exits with SIGSEGV at once (used by the crash loop)
  *
  * The fault runs with whatever scheduling it inherits: the harness starts it inside the rich side's budget
- * (QNX: SCHED_SPORADIC; Linux: the policy documented in docs/LINUX_BASELINE.md), the same way on both systems.
+ * (QNX: SCHED_SPORADIC; Linux: the closest equivalent, see README "QNX and Linux, Like for Like"), the same way on both systems.
  */
 #define _GNU_SOURCE
 #include <pthread.h>
