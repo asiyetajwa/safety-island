@@ -1,0 +1,474 @@
+[
+  {
+    "id": "hook",
+    "script": "We build software that sits beside safety critical code, and we kept running into the same worry.",
+    "chosen": 1,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 5.408753,
+        "heard": "We build software that sits beside safety-critical code, and we kept running into the same worry.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0
+      },
+      {
+        "take": 2,
+        "seconds": 5.38093,
+        "heard": "We build software that sits beside safety-critical code, and we kept running into the same worry.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0
+      }
+    ]
+  },
+  {
+    "id": "two",
+    "script": "On one side, a loop that must never be late. On the other, ordinary code that will one day hang, crash, or eat the CPU.",
+    "chosen": 1,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 7.622404,
+        "heard": "On one side, a loop that must never be late. On the other, ordinary code that will one day hang, crash, or eat the CPU.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.365193
+      },
+      {
+        "take": 2,
+        "seconds": 7.932834,
+        "heard": "On one side, a loop that must never be late. On the other, ordinary code that will one day hang, crash, or eat the CPU.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.610295
+      }
+    ]
+  },
+  {
+    "id": "priority",
+    "script": "The user interface wants real time priority to feel responsive. Give it that, and one bug can steal the processor from the loop that keeps a patient safe.",
+    "chosen": 2,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 9.941746,
+        "heard": "The user interface wants real-time priority to feel responsive. Give it that, and one bug can steal the processor from the loop that keeps a patient safe.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.721043
+      },
+      {
+        "take": 2,
+        "seconds": 9.384467,
+        "heard": "The user interface wants real-time priority to feel responsive. Give it that, and one bug can steal the processor from the loop that keeps a patient safe.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.674898
+      }
+    ]
+  },
+  {
+    "id": "title",
+    "script": "So we built Safety Island, on QNX eight point oh.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 3.672358,
+        "heard": "So we built Safety Island on QNX 8.0.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.340703
+      },
+      {
+        "take": 2,
+        "seconds": 3.765238,
+        "heard": "So we built Safety Island on QNX 8.0.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.471791
+      },
+      {
+        "take": 3,
+        "seconds": 3.718798,
+        "heard": "So we built Safety Island on QNX 8.0.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.274127
+      },
+      {
+        "take": 4,
+        "seconds": 3.449456,
+        "heard": "So we built Safety Island on QNX 8.0.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0
+      }
+    ]
+  },
+  {
+    "id": "loop",
+    "script": "A simulated infusion pump's dosing loop runs a thousand times a second, woken by a timer pulse on its own channel. Its only door is a resource manager, so the rest of the system can reach it only by message.",
+    "chosen": 1,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 12.312494,
+        "heard": "A simulated infusion pump's dosing loop runs a thousand times a second, woken by a timer pulse on its own channel. Its only door is a resource manager, so the rest of the system can reach it only by message.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.388254
+      },
+      {
+        "take": 2,
+        "seconds": 12.043515,
+        "heard": "A simulated infusion pump's dosing loop runs a thousand times a second, woken by a timer pulse on its own channel. Its only door is a resource manager, so the rest of the system can reach it only by message.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.623129
+      }
+    ]
+  },
+  {
+    "id": "budget",
+    "script": "The rich side gets real time priority, but only inside a budget. QNX's sporadic scheduler gives it two milliseconds in every ten, then makes it an ordinary process.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 11.63517,
+        "heard": "The rich side gets real-time priority, but only inside a budget. QNX's sporadic scheduler gives it 2 milliseconds in every 10, then makes it an ordinary process.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 1.484558
+      },
+      {
+        "take": 2,
+        "seconds": 11.790454,
+        "heard": "The rich side gets real-time priority, but only inside a budget. QNX's sporadic scheduler gives it 2 milliseconds in every 10, then makes it an ordinary process.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.807052
+      },
+      {
+        "take": 3,
+        "seconds": 11.149184,
+        "heard": "The rich side gets real-time priority, but only inside a budget. QNX's sporadic scheduler gives it two milliseconds in every 10, then makes it an ordinary process.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 1.009773
+      },
+      {
+        "take": 4,
+        "seconds": 11.100181,
+        "heard": "The rich side gets real-time priority, but only inside a budget. QNX's sporadic scheduler gives it two milliseconds in every 10, then makes it an ordinary process.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.423084
+      }
+    ]
+  },
+  {
+    "id": "supervise",
+    "script": "QNX's launch and monitoring service watches its heartbeat, and restarts it when it hangs or dies.",
+    "chosen": 2,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 6.327937,
+        "heard": "QNX's launch and monitoring service watches its heartbeat and restarts it when it hangs or dies.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.337619
+      },
+      {
+        "take": 2,
+        "seconds": 5.521066,
+        "heard": "QNX's launch and monitoring service watches its heartbeat and restarts it when it hangs or dies.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0
+      }
+    ]
+  },
+  {
+    "id": "attack",
+    "script": "Then we attacked it: a CPU hog inside the rich side and another beside it, a memory flood, a hang, and a crash loop. Thirty seconds each, with every tick measured.",
+    "chosen": 3,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 11.901905,
+        "heard": "Then we attacked it. A CPU hog inside the rich side and another beside it. A memory flood, a hang, and a crash loop. 30 seconds each, with every tick measured.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.922154
+      },
+      {
+        "take": 2,
+        "seconds": 11.270612,
+        "heard": "Then we attacked it, a CPU hog inside the rich side and another beside it, a memory flood, a hang, and a crash loop. 30 seconds each, with every tick measured.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.552562
+      },
+      {
+        "take": 3,
+        "seconds": 10.912857,
+        "heard": "Then we attacked it. A CPU hog inside the rich side and another beside it, a memory flood, a hang, and a crash loop. 30 seconds each with every tick measured.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.534807
+      },
+      {
+        "take": 4,
+        "seconds": 11.194626,
+        "heard": "Then we attacked it. A CPU hog inside the rich side and another beside it, a memory flood, a hang, and a crash loop. 30 seconds each with every tick measured.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.693968
+      }
+    ]
+  },
+  {
+    "id": "held",
+    "script": "On QNX, across six scenarios on three machines, the safety loop missed no tick. Eighteen runs, and every one at zero.",
+    "chosen": 3,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 8.003968,
+        "heard": "On QNX across six scenarios on three machines, the safety loop missed no tick. 18 runs and everyone at zero.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.700794
+      },
+      {
+        "take": 2,
+        "seconds": 7.07034,
+        "heard": "On QNX, across six scenarios on three machines, the safety loop missed no tick. 18 runs and everyone at zero.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.749342
+      },
+      {
+        "take": 3,
+        "seconds": 8.244195,
+        "heard": "On QNX, across six scenarios on three machines, the safety loop missed no tick. 18 runs, and everyone at zero.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.491156
+      },
+      {
+        "take": 4,
+        "seconds": 9.010454,
+        "heard": "On QNX across six scenarios on three machines, the safety loop missed no tick. 18 runs and everyone at zero.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.798005
+      }
+    ]
+  },
+  {
+    "id": "alive",
+    "script": "And the rich side survived its own hog. Inside its budget, it kept answering.",
+    "chosen": 2,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 5.082268,
+        "heard": "and the rich side survived its own hog. Inside its budget, it kept answering.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.973583
+      },
+      {
+        "take": 2,
+        "seconds": 5.082154,
+        "heard": "And the rich side survived its own hog. Inside its budget, it kept answering.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.734739
+      }
+    ]
+  },
+  {
+    "id": "linux",
+    "script": "Then we ran the identical code on Linux. With its real time FIFO policy, the loop missed ticks in four of the five faults. With its deadline scheduler, the memory flood cost nearly seven thousand ticks.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 13.085079,
+        "heard": "Then we ran the identical code on Linux. With its real-time FIFO policy, the loop missed ticks in four of the five faults. With its deadline scheduler, the memory flood cost nearly 7,000 ticks.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.738367
+      },
+      {
+        "take": 2,
+        "seconds": 12.250862,
+        "heard": "Then we ran the identical code on Linux. With its real-time FIFO policy, the loop missed ticks in four of the five faults. With its deadline scheduler, the memory flood cost nearly 7,000 ticks.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.589252
+      },
+      {
+        "take": 3,
+        "seconds": 12.156349,
+        "heard": "Then we ran the identical code on Linux. With its real-time FIFO policy, the loop missed ticks in four of the five faults. With its deadline scheduler, the memory flood cost nearly 7,000 ticks.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.567143
+      },
+      {
+        "take": 4,
+        "seconds": 12.479683,
+        "heard": "Then we ran the identical code on Linux. With its real-time FIFO policy, the loop missed ticks in four of the five faults. With its deadline scheduler, the memory flood cost nearly 7,000 ticks.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.493787
+      }
+    ]
+  },
+  {
+    "id": "trace",
+    "script": "QNX's own kernel tracer shows the scheduler at work. From ready to running, the safety loop waited six microseconds or less, ninety nine times in a hundred.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 8.747664,
+        "heard": "QNX's own kernel tracer shows the scheduler at work. From ready to running, the safety loop waited 6 microseconds or less, 99 times in 100.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.403152
+      },
+      {
+        "take": 2,
+        "seconds": 9.570227,
+        "heard": "QNX's own kernel tracer shows the scheduler at work. From ready to running, the safety loop waited 6 microseconds or less, 99 times in 100.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.749456
+      },
+      {
+        "take": 3,
+        "seconds": 10.591905,
+        "heard": "QNX's own kernel tracer shows the scheduler at work. From ready to running, the safety loop waited 6 microseconds or less, 99 times in 100.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.831927
+      },
+      {
+        "take": 4,
+        "seconds": 10.218889,
+        "heard": "QNX's own kernel tracer shows the scheduler at work. From ready to running, the safety loop waited six microseconds or less 99 times in 100.",
+        "distance": 4,
+        "repeated": [],
+        "longestPause": 0.561927
+      }
+    ]
+  },
+  {
+    "id": "honest",
+    "script": "Linux held when the rich side got no real time priority at all. That works, but it is the design where the interface can never be real time.",
+    "chosen": 2,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 8.638254,
+        "heard": "Linux held when the rich side got no real-time priority at all. That works, but it is the design where the interface can never be real-time.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.467234
+      },
+      {
+        "take": 2,
+        "seconds": 7.704036,
+        "heard": "Linux held when the rich side got no real-time priority at all. That works, but it is the design where the interface can never be real-time.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.355397
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "script": "These runs are virtual machines on cloud runners, set up the same way for QNX and Linux. The read me says exactly how.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 7.752381,
+        "heard": "These runs are virtual machines on cloud runners, set up the same way for QNX and Linux. The README says exactly how.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.774059
+      },
+      {
+        "take": 2,
+        "seconds": 8.223469,
+        "heard": "These runs are virtual machines on cloud runners, set up the same way for QNX and Linux. The readme says exactly how.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.595125
+      },
+      {
+        "take": 3,
+        "seconds": 7.99127,
+        "heard": "These runs are virtual machines on cloud runners, set up the same way for QNX and Linux. The README says exactly how.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.960363
+      },
+      {
+        "take": 4,
+        "seconds": 7.895306,
+        "heard": "These runs are virtual machines on cloud runners, set up the same way for QNX and Linux. The README says exactly how.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.572948
+      }
+    ]
+  },
+  {
+    "id": "close",
+    "script": "Safety Island. Built with QNX's tools, and on QNX, the deadline held.",
+    "chosen": 2,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 4.659819,
+        "heard": "Safety Island, built with QNX's tools, and on QNX, the deadline held.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.484649
+      },
+      {
+        "take": 2,
+        "seconds": 4.265079,
+        "heard": "Safety Island, built with QNX's tools and on QNX, the deadline held.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0
+      }
+    ]
+  }
+]

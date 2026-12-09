@@ -1,0 +1,83 @@
+{
+  "voiceId": "cjVigY5qzO86Huf0OWal",
+  "modelId": "eleven_multilingual_v2",
+  "music": "music/island-bed.mp3",
+  "musicStart": 0,
+  "clips": [
+    {
+      "id": "hook",
+      "file": "voiceover/island/hook.mp3",
+      "seconds": 5.408753
+    },
+    {
+      "id": "two",
+      "file": "voiceover/island/two.mp3",
+      "seconds": 7.622404
+    },
+    {
+      "id": "priority",
+      "file": "voiceover/island/priority.mp3",
+      "seconds": 9.384467
+    },
+    {
+      "id": "title",
+      "file": "voiceover/island/title.mp3",
+      "seconds": 3.449456
+    },
+    {
+      "id": "loop",
+      "file": "voiceover/island/loop.mp3",
+      "seconds": 12.312494
+    },
+    {
+      "id": "budget",
+      "file": "voiceover/island/budget.mp3",
+      "seconds": 11.100181
+    },
+    {
+      "id": "supervise",
+      "file": "voiceover/island/supervise.mp3",
+      "seconds": 5.521066
+    },
+    {
+      "id": "attack",
+      "file": "voiceover/island/attack.mp3",
+      "seconds": 10.912857
+    },
+    {
+      "id": "held",
+      "file": "voiceover/island/held.mp3",
+      "seconds": 8.244195
+    },
+    {
+      "id": "alive",
+      "file": "voiceover/island/alive.mp3",
+      "seconds": 5.082154
+    },
+    {
+      "id": "linux",
+      "file": "voiceover/island/linux.mp3",
+      "seconds": 12.479683
+    },
+    {
+      "id": "trace",
+      "file": "voiceover/island/trace.mp3",
+      "seconds": 10.218889
+    },
+    {
+      "id": "honest",
+      "file": "voiceover/island/honest.mp3",
+      "seconds": 7.704036
+    },
+    {
+      "id": "setup",
+      "file": "voiceover/island/setup.mp3",
+      "seconds": 7.895306
+    },
+    {
+      "id": "close",
+      "file": "voiceover/island/close.mp3",
+      "seconds": 4.265079
+    }
+  ]
+}
